@@ -180,7 +180,7 @@ Roles (string on `User.role`): `user` (default), `admin`, later `authority`.
 Rules:
 - Only `IN_CUSTODY` items appear in the admin found-item feed, and later in matching.
 - Handover sets `status`, `handedOverAt` and `confirmedById` in one update.
-- Report IDs look like `LF-2026-000123`, generated from a Postgres sequence. The primary key stays a UUID.
+- Report IDs look like `LF-2026-000123`, generated from a Postgres sequence (`found_report_seq`, created by a migration). The primary key stays a UUID.
 - Images are stored as an object key string on the report, not a separate table (for now).
 
 ## 9. File uploads
