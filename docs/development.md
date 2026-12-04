@@ -2,7 +2,7 @@
 
 Campus lost & found system. Finders submit found items, admins confirm physical handover, owners submit lost reports, admins match and verify.
 
-> Status: auth, US-02 (confirm physical handover + admin found inventory feed), and US-22 (view report status + updates feed at `/my-reports`) are built. US-01 (submit found reports), US-03 (submit lost reports), matching and the rest are **(planned)**.
+> Status: auth, US-02 (confirm physical handover + admin found inventory feed), and US-22 (view report status + updates feed at `/my-reports`) are built. US-01 (submit found reports) is built (`/found/new`: form with map picker and optional photo); US-03 (submit lost reports), matching and the rest are **(planned)**.
 
 ## 1. Rules
 
@@ -95,10 +95,11 @@ Local and production differ **only by these values**. No code changes between en
 | Runtime / tooling | Bun |
 | Styling / UI | Tailwind CSS 4, shadcn/ui **(planned)** |
 | Forms | react-hook-form + Zod resolver |
+| Maps | Leaflet + react-leaflet with OpenStreetMap tiles (no API key). Look: paper/ink theme in `globals.css`, Newsreader headings, Instrument Sans body |
 | Validation | Zod (shared schemas in `src/lib/schemas.ts`) |
 | ORM / DB | Prisma 7 + PostgreSQL via `@prisma/adapter-pg`. Client is generated into `src/generated/prisma` (gitignored; run `prisma generate`). |
 | Auth | Better Auth (email + password, admin plugin, Prisma adapter) |
-| File storage | S3 API via `@aws-sdk/client-s3` + presigner. RustFS locally, Cloudflare R2 in production |
+| File storage | S3 API via `@aws-sdk/client-s3` (+ presigner for view URLs). RustFS locally, Cloudflare R2 in production |
 | Hosting | Vercel (app), Neon or Supabase (Postgres), Cloudflare R2 (images) |
 | CI | GitHub Actions **(planned)** |
 
@@ -120,7 +121,7 @@ roronoa/
 │   │   ├── verify-email/       # "check your inbox" page
 │   │   └── api/
 │   │       ├── auth/[...all]/        # Better Auth handler
-│   │       └── uploads/presign/      # presigned S3 upload URL
+│   │       └── uploads/found-image/  # found-item photo upload
 │   ├── actions/                # server actions = all mutations
 │   ├── queries/                # read helpers used by server components
 │   ├── components/             # ui/ (shadcn) + feature components
@@ -153,7 +154,7 @@ Single Next.js app, no separate API server and no tRPC.
 | User changes data (submit, confirm) | **Server action** called from a form or button |
 | Browser needs a URL mid-interaction, or an external system calls in | **Route handler** under `src/app/api` |
 
-Route handlers are limited to: Better Auth, and the upload presign endpoint **(planned)**.
+Route handlers are limited to: Better Auth, and the photo upload endpoint.
 
 ### Server action order (follow every time)
 
@@ -170,7 +171,7 @@ Roles (string on `User.role`): `user` (default), `admin`, later `authority`.
 | Model | Key fields |
 |---|---|
 | `User` | name, email, studentId (unique), emailVerified, role. Passwords live on `Account`. (built) |
-| `FoundReport` | reportId, name, category, description, location, foundAt, imageKey, status, finderId, handedOverAt, confirmedById |
+| `FoundReport` | reportId, name, category, description, location, latitude, longitude, foundAt, imageKey, status, finderId, handedOverAt, confirmedById |
 | `LostReport` | reportId, name, category, description, location, lostAt, imageKey, status, ownerId |
 | `AuditEvent` | actorId, action, entityId, createdAt |
 
@@ -185,10 +186,11 @@ Rules:
 
 ## 9. File uploads
 
-1. Browser calls `POST /api/uploads/presign` (login required, content type allow-listed to jpeg/png/webp).
-2. Server returns a 60-second signed `PUT` URL and an object key.
-3. Browser uploads **directly** to the bucket.
-4. The key is submitted with the form and saved on the report.
+1. Browser posts the file as `image` to `POST /api/uploads/found-image` (login required, 4 MB max because Vercel caps bodies at 4.5 MB).
+2. Server checks the file's first bytes (JPEG, PNG or WebP only), stores it under `found/<userId>/<uuid>` and returns `imageKey`.
+3. The key is submitted with the form. `createFoundReport` accepts it only if it is under the caller's prefix and the object exists.
+
+We proxy the upload instead of presigning a `PUT`: the server can enforce size and real file type, and the bucket needs no CORS rule.
 
 **Privacy:** photos may show ID cards or phones. Buckets are private. Never use public URLs. Show images through short-lived signed `GET` URLs created on the server, only for the finder and admins.
 
@@ -285,7 +287,7 @@ CCTV analysis (object detection and tracking) is the one part likely to need a s
 
 ## 14. Deploying (planned)
 
-1. Create a Neon or Supabase Postgres, a Cloudflare R2 bucket (private) with a CORS rule allowing `PUT` from the app domain, and an R2 API token.
+1. Create a Neon or Supabase Postgres, a Cloudflare R2 bucket (private), and an R2 API token.
 2. Import the repo into Vercel and set the env vars from section 4 with production values (`S3_FORCE_PATH_STYLE=false`, `S3_REGION=auto`).
 3. Run `bunx prisma migrate deploy` against the production DB.
-4. Do one real upload against R2 before demo day to check CORS and signing.
+4. Do one real upload against R2 before demo day to check credentials and signed view URLs.

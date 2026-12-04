@@ -77,6 +77,9 @@ async function Who() {
 
       <div className="flex flex-wrap items-center justify-center gap-3">
         <Button asChild>
+          <Link href="/found/new">Report found item</Link>
+        </Button>
+        <Button asChild variant="outline">
           <Link href="/my-reports">My Reports</Link>
         </Button>
 
@@ -97,17 +100,33 @@ async function Who() {
   );
 }
 
+const steps = [
+  "Report what you found and mark the spot on the campus map.",
+  "Hand the item to an administrator and quote your report number.",
+  "Follow its status until it is back with its owner.",
+];
+
 export default function Home() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-6 p-6">
-      <div className="text-center">
-        <h1 className="text-4xl font-extrabold tracking-tight">Roronoa</h1>
-        <p className="mt-2 text-muted-foreground text-sm">
-          Campus Lost &amp; Found Management System
+    <main className="mx-auto grid w-full max-w-5xl flex-1 content-center gap-12 px-5 py-12 sm:px-8 lg:grid-cols-2 lg:gap-20">
+      <div>
+        <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
+          Roronoa
         </p>
+        <h1 className="mt-3 text-4xl leading-[1.1] tracking-tight sm:text-5xl">
+          Campus lost &amp; found
+        </h1>
+        <ol className="mt-8 space-y-4 text-sm leading-relaxed text-muted-foreground">
+          {steps.map((step, i) => (
+            <li key={step} className="grid grid-cols-[1.5rem_1fr]">
+              <span className="font-mono tabular-nums text-foreground">{i + 1}</span>
+              <span>{step}</span>
+            </li>
+          ))}
+        </ol>
       </div>
 
-      <div className="w-full max-w-md rounded-xl border bg-card p-6 shadow-xs">
+      <div className="self-center rounded-xl border bg-card p-6">
         <Suspense fallback={<p className="text-center text-sm">Loading session…</p>}>
           <Who />
         </Suspense>

@@ -4,19 +4,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useState, useTransition } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { ITEM_CATEGORIES } from "@/lib/schemas";
-
-const CATEGORY_LABELS: Record<string, string> = {
-  ALL: "All Categories",
-  ELECTRONICS: "Electronics",
-  CARDS_AND_IDS: "Cards & IDs",
-  KEYS: "Keys",
-  BOOKS_AND_STATIONERY: "Books & Stationery",
-  BAGS_AND_WALLETS: "Bags & Wallets",
-  CLOTHING_AND_ACCESSORIES: "Clothing & Accessories",
-  DOCUMENTS: "Documents",
-  OTHER: "Other",
-};
+import { CATEGORY_LABELS, ITEM_CATEGORIES } from "@/lib/schemas";
 
 export function HandoverFilters({ basePath }: { basePath: string }) {
   const router = useRouter();
@@ -100,7 +88,7 @@ export function HandoverFilters({ basePath }: { basePath: string }) {
                 : "bg-muted text-muted-foreground hover:bg-muted/80"
             }`}
           >
-            {CATEGORY_LABELS[cat] || cat}
+            {CATEGORY_LABELS[cat]}
           </button>
         ))}
       </div>

@@ -18,17 +18,18 @@ export function UserNav({ user }: UserNavProps) {
   const isAdmin = user.role === "admin";
 
   const links = [
+    { href: "/found/new", label: "Report Found" },
     { href: "/my-reports", label: "My Reports" },
     ...(isAdmin ? [{ href: "/admin/handovers", label: "Admin Panel" }] : []),
   ];
 
   return (
     <header className="border-b bg-card">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
-        <div className="flex items-center gap-6">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 flex-wrap gap-2">
+        <div className="flex items-center gap-2 sm:gap-6">
           <Link href="/" className="flex items-center gap-2 font-bold text-lg tracking-tight">
             <span>Roronoa</span>
-            <Badge variant="secondary" className="text-xs capitalize">
+            <Badge variant="secondary" className="hidden text-xs capitalize sm:inline-flex">
               {user.role || "user"}
             </Badge>
           </Link>
@@ -41,7 +42,7 @@ export function UserNav({ user }: UserNavProps) {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
+                  className={`whitespace-nowrap rounded-md px-2 py-1.5 text-sm sm:px-3 font-medium transition-colors ${
                     active
                       ? "bg-primary text-primary-foreground"
                       : "text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -54,7 +55,7 @@ export function UserNav({ user }: UserNavProps) {
           </nav>
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="ml-auto flex items-center gap-4">
           <span className="hidden text-xs text-muted-foreground sm:inline-block">
             {user.name} ({user.email})
           </span>

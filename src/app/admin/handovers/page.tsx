@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { formatCategoryLabel } from "@/lib/report-status";
 import Link from "next/link";
 import { Suspense } from "react";
 import { getPendingHandovers } from "@/queries/handover";
@@ -78,7 +79,7 @@ async function PendingHandoversContent({ searchParams }: PageProps) {
       ) : (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {items.map((item) => (
-            <Card key={item.id} className="flex flex-col justify-between overflow-hidden">
+            <Card key={item.id} className="flex flex-col justify-between overflow-hidden pt-0">
               <div>
                 {item.imageUrl ? (
                   <div className="relative h-48 w-full overflow-hidden bg-muted">
@@ -100,7 +101,7 @@ async function PendingHandoversContent({ searchParams }: PageProps) {
                       {item.reportId}
                     </span>
                     <Badge variant="outline" className="text-[11px] uppercase">
-                      {item.category.replace(/_/g, " ")}
+                      {formatCategoryLabel(item.category)}
                     </Badge>
                   </div>
                   <h2 className="line-clamp-1 font-semibold text-base">{item.name}</h2>

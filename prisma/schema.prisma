@@ -103,6 +103,8 @@ model FoundReport {
   category      String
   description   String
   location      String
+  latitude      Float?
+  longitude     Float?
   foundAt       DateTime
   imageKey      String?
   status        FoundStatus @default(PENDING_HANDOVER)

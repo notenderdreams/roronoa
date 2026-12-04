@@ -106,7 +106,7 @@ async function MyReportsContent({ searchParams }: PageProps) {
           {reports.map((report) => {
             const meta = getStatusMeta(report.status);
             return (
-              <Card key={report.id} className="flex flex-col justify-between overflow-hidden">
+              <Card key={report.id} className="flex flex-col justify-between overflow-hidden pt-0">
                 <div>
                   {report.imageUrl ? (
                     <div className="relative h-44 w-full overflow-hidden bg-muted">
