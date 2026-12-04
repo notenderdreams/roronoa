@@ -32,8 +32,9 @@ if (adminUser) {
   console.log(`admin created: ${email}`);
 }
 
-// Ensure sequence exists
+// Ensure sequences exist
 await db.$executeRawUnsafe(`CREATE SEQUENCE IF NOT EXISTS found_report_seq START WITH 10;`);
+await db.$executeRawUnsafe(`CREATE SEQUENCE IF NOT EXISTS lost_report_seq START WITH 10;`);
 
 // Create a sample finder user
 const finderEmail = "student@iut-dhaka.edu";
@@ -98,7 +99,7 @@ if (!samplePending2) {
 
 const sampleInCustody = await db.foundReport.findUnique({ where: { reportId: "LF-2026-000003" } });
 if (!sampleInCustody) {
-  await db.foundReport.create({
+  const created = await db.foundReport.create({
     data: {
       reportId: "LF-2026-000003",
       name: "Casio Scientific Calculator fx-991EX",
@@ -113,6 +114,120 @@ if (!sampleInCustody) {
       confirmedById: adminUser.id,
     },
   });
+  await db.auditEvent.createMany({
+    data: [
+      {
+        actorId: finder.id,
+        action: "FOUND_REPORT_SUBMITTED",
+        entityId: created.id,
+        createdAt: new Date(Date.now() - 86400000 * 1),
+      },
+      {
+        actorId: adminUser.id,
+        action: "HANDOVER_CONFIRMED",
+        entityId: created.id,
+        createdAt: new Date(Date.now() - 86400000 * 1 + 3600000),
+      },
+    ],
+  });
   console.log("seeded in-custody item: LF-2026-000003");
+}
+
+// Seed sample lost reports for testing US-22
+const lostOpen = await db.lostReport.findUnique({ where: { reportId: "LR-2026-000001" } });
+if (!lostOpen) {
+  const created = await db.lostReport.create({
+    data: {
+      reportId: "LR-2026-000001",
+      name: "Silver USB-C Hub (Anker 7-in-1)",
+      category: "ELECTRONICS",
+      description: "Compact space-gray Anker USB-C hub with HDMI and SD card slots.",
+      location: "Academic Building 1, Lab 202",
+      lostAt: new Date(Date.now() - 3600000 * 6),
+      status: "OPEN",
+      ownerId: finder.id,
+    },
+  });
+  await db.auditEvent.create({
+    data: {
+      actorId: finder.id,
+      action: "LOST_REPORT_SUBMITTED",
+      entityId: created.id,
+      createdAt: new Date(Date.now() - 3600000 * 6),
+    },
+  });
+  console.log("seeded lost report (OPEN): LR-2026-000001");
+}
+
+const lostMatch = await db.lostReport.findUnique({ where: { reportId: "LR-2026-000002" } });
+if (!lostMatch) {
+  const created = await db.lostReport.create({
+    data: {
+      reportId: "LR-2026-000002",
+      name: "Blue IUT Student ID Card",
+      category: "CARDS_AND_IDS",
+      description: "University student ID card inside a clear plastic sleeve.",
+      location: "Central Mosque Walkway",
+      lostAt: new Date(Date.now() - 86400000 * 2),
+      status: "MATCH_FOUND",
+      ownerId: finder.id,
+    },
+  });
+  await db.auditEvent.createMany({
+    data: [
+      {
+        actorId: finder.id,
+        action: "LOST_REPORT_SUBMITTED",
+        entityId: created.id,
+        createdAt: new Date(Date.now() - 86400000 * 2),
+      },
+      {
+        actorId: adminUser.id,
+        action: "MATCH_FOUND",
+        entityId: created.id,
+        createdAt: new Date(Date.now() - 3600000 * 12),
+      },
+    ],
+  });
+  console.log("seeded lost report (MATCH_FOUND): LR-2026-000002");
+}
+
+const lostResolved = await db.lostReport.findUnique({ where: { reportId: "LR-2026-000003" } });
+if (!lostResolved) {
+  const created = await db.lostReport.create({
+    data: {
+      reportId: "LR-2026-000003",
+      name: "Matte Black Insulated Water Bottle",
+      category: "OTHER",
+      description: "500ml stainless steel bottle with a small dent near the base.",
+      location: "Auditorium Lobby",
+      lostAt: new Date(Date.now() - 86400000 * 5),
+      status: "RESOLVED",
+      ownerId: finder.id,
+    },
+  });
+  await db.auditEvent.createMany({
+    data: [
+      {
+        actorId: finder.id,
+        action: "LOST_REPORT_SUBMITTED",
+        entityId: created.id,
+        createdAt: new Date(Date.now() - 86400000 * 5),
+      },
+      {
+        actorId: adminUser.id,
+        action: "MATCH_FOUND",
+        entityId: created.id,
+        createdAt: new Date(Date.now() - 86400000 * 4),
+      },
+      {
+        actorId: adminUser.id,
+        action: "LOST_REPORT_RESOLVED",
+        entityId: created.id,
+        createdAt: new Date(Date.now() - 86400000 * 3),
+      },
+    ],
+  });
+  console.log("seeded lost report (RESOLVED): LR-2026-000003");
 }
 await db.$disconnect();

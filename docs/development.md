@@ -2,7 +2,7 @@
 
 Campus lost & found system. Finders submit found items, admins confirm physical handover, owners submit lost reports, admins match and verify.
 
-> Status: auth and US-02 (confirm physical handover + admin found inventory feed) are built. US-01 (found reports), US-03 (lost reports), matching and the rest are **(planned)**.
+> Status: auth, US-02 (confirm physical handover + admin found inventory feed), and US-22 (view report status + updates feed at `/my-reports`) are built. US-01 (submit found reports), US-03 (submit lost reports), matching and the rest are **(planned)**.
 
 ## 1. Rules
 
@@ -175,6 +175,7 @@ Roles (string on `User.role`): `user` (default), `admin`, later `authority`.
 | `AuditEvent` | actorId, action, entityId, createdAt |
 
 `FoundReport.status`: `PENDING_HANDOVER` -> `IN_CUSTODY` -> (later) `RETURNED`.
+`LostReport.status`: `OPEN` -> `MATCH_FOUND` -> `RESOLVED` (or `CLOSED`).
 
 Rules:
 - Only `IN_CUSTODY` items appear in the admin found-item feed, and later in matching.
