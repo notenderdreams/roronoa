@@ -218,7 +218,7 @@ Better Auth, configured in `src/lib/auth.ts`.
 Proves the person owns the `@iut-dhaka.edu` inbox. A domain check alone proves nothing, since anyone can type any address.
 
 1. User submits the register form. The server creates the user with `emailVerified = false` and **no session**.
-2. Better Auth calls `sendVerificationEmail` (`src/lib/auth.ts`), which calls `sendMail` (`src/lib/mail.ts`). That POSTs to Brevo's API and Brevo delivers a link like `{BETTER_AUTH_URL}/api/auth/verify-email?token=...`. The token is a signed, time-limited token (valid 1 hour).
+2. Better Auth calls `sendVerificationEmail` (`src/lib/auth.ts`), which calls `sendMail` (`src/lib/mail.ts`). The send runs inside Next's `after()`, so a serverless function stays alive until the mail is sent without delaying the response. That POSTs to Brevo's API and Brevo delivers a link like `{BETTER_AUTH_URL}/api/auth/verify-email?token=...`. The token is a signed, time-limited token (valid 1 hour).
 3. The browser lands on `/verify-email` ("Check your inbox").
 4. User clicks the link, so `GET /api/auth/verify-email` runs. If the token is valid and unexpired, the server sets `emailVerified = true` and (`autoSignInAfterVerification`) creates a session cookie, then redirects to the app.
 5. From then on, `/login` works normally.
