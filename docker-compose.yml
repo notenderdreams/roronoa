@@ -7,6 +7,11 @@ services:
       POSTGRES_DB: roronoa
     ports: ["5432:5432"]
     volumes: [pgdata:/var/lib/postgresql/data]
+    # Over TCP: during first-time init Postgres only listens on its socket.
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "roronoa"]
+      interval: 2s
+      retries: 30
 
   # S3-compatible storage (stand-in for Cloudflare R2). Create the bucket with `bun run s3:init`.
   s3:
