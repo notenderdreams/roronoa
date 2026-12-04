@@ -50,6 +50,7 @@ After changing `prisma/schema.prisma`: `bun run db:migrate` (creates + applies a
 | `bun run dev` | dev server |
 | `bun run build` / `start` | production build / serve |
 | `bun run lint` | ESLint |
+| `bun run test` | integration tests (needs `bun run db:up`) |
 | `bun run db:up` | `docker compose up -d` |
 | `bun run db:down` | `docker compose down` |
 | `bun run s3:init` | creates the bucket from `S3_BUCKET` (safe to re-run) |
@@ -87,6 +88,10 @@ See `.env.example`.
 
 Local and production differ **only by these values**. No code changes between environments.
 
+### Tests
+
+`bun run test` runs `tests/` with Bun's test runner against the real Postgres and S3 from Docker, in a separate `roronoa_test` database (override with `TEST_DATABASE_URL`; the name must end in `_test`, because tables are wiped) and a `roronoa-test` bucket. `tests/setup.ts` fakes only the Next.js request context (`next/headers`, `next/cache`); auth, actions, queries and uploads are real. Browser UI is not covered. CI runs the same command.
+
 ## 5. Tech stack
 
 | Layer | Choice |
@@ -101,7 +106,7 @@ Local and production differ **only by these values**. No code changes between en
 | Auth | Better Auth (email + password, admin plugin, Prisma adapter) |
 | File storage | S3 API via `@aws-sdk/client-s3` (+ presigner for view URLs). RustFS locally, Cloudflare R2 in production |
 | Hosting | Vercel (app), Neon or Supabase (Postgres), Cloudflare R2 (images) |
-| CI | GitHub Actions **(planned)** |
+| CI | GitHub Actions (`.github/workflows/ci.yml`) |
 
 ## 6. Project structure
 
