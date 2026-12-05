@@ -1,9 +1,10 @@
 import { LoginForm } from "@/components/AuthForms";
+import { ClientOnly } from "@/components/ClientOnly";
 
 export default function Page() {
   return (
-    <main className="flex min-h-screen items-center justify-center p-6">
+    <ClientOnly className="min-h-[23rem]">
       <LoginForm />
-    </main>
+    </ClientOnly>
   );
 }

@@ -14,7 +14,7 @@ export default async function NewFoundReportPage() {
   const user = await requireUser();
   return (
     <div className="mx-auto grid w-full max-w-5xl gap-12 py-4 lg:grid-cols-[17rem_1fr] lg:gap-20 lg:py-12">
-      <aside className="lg:sticky lg:top-12 lg:self-start">
+      <aside className="stagger lg:sticky lg:top-12 lg:self-start">
         <h1 className="font-heading text-4xl leading-[1.1] tracking-tight">Report a found item</h1>
         <ol className="mt-8 space-y-5 text-sm leading-relaxed text-muted-foreground">
           {steps.map((step, i) => (
@@ -29,7 +29,9 @@ export default async function NewFoundReportPage() {
           <span className="block font-mono tabular-nums">{String(user.studentId)}</span>
         </p>
       </aside>
-      <FoundForm />
+      <div className="blur-in [--delay:200ms]">
+        <FoundForm />
+      </div>
     </div>
   );
 }

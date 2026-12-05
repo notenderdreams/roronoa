@@ -10,6 +10,7 @@ const sans = Instrument_Sans({
 
 const display = Newsreader({
   variable: "--font-newsreader",
+  style: ["normal", "italic"],
   subsets: ["latin"],
 });
 

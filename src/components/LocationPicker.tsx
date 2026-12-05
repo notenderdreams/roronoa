@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { CAMPUS_CENTER } from "@/lib/campus";
 import type { LatLng } from "./LocationMap";
 
 const LocationMap = dynamic(() => import("./LocationMap"), {
@@ -11,9 +12,6 @@ const LocationMap = dynamic(() => import("./LocationMap"), {
     <div className="h-full w-full animate-pulse bg-muted motion-reduce:animate-none" />
   ),
 });
-
-// Approximate campus centre, used when the device position is unavailable. Check it on the map.
-const CAMPUS_CENTER: LatLng = { lat: 23.9487, lng: 90.3795 };
 
 type Status = "locating" | "located" | "unavailable";
 

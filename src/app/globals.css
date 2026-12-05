@@ -131,3 +131,34 @@
     @apply font-sans;
   }
 }
+
+/* Intro animation: content sharpens into place. Off for people who prefer reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .blur-in,
+  .stagger > * {
+    animation: blur-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--delay, 0ms) backwards;
+  }
+  .stagger > :nth-child(2) {
+    --delay: 80ms;
+  }
+  .stagger > :nth-child(3) {
+    --delay: 160ms;
+  }
+  .stagger > :nth-child(4) {
+    --delay: 240ms;
+  }
+  .stagger > :nth-child(5) {
+    --delay: 320ms;
+  }
+  .stagger > :nth-child(n + 6) {
+    --delay: 400ms;
+  }
+}
+
+@keyframes blur-in {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    translate: 0 8px;
+  }
+}

@@ -100,7 +100,7 @@ Local and production differ **only by these values**. No code changes between en
 | Runtime / tooling | Bun |
 | Styling / UI | Tailwind CSS 4, shadcn/ui **(planned)** |
 | Forms | react-hook-form + Zod resolver |
-| Maps | Leaflet + react-leaflet with OpenStreetMap tiles (no API key). Look: paper/ink theme in `globals.css`, Newsreader headings, Instrument Sans body |
+| Maps | Leaflet + react-leaflet with OpenStreetMap tiles (no API key). Look: paper/ink theme in `globals.css`, Newsreader headings, Instrument Sans body. Intro animation: `.blur-in` / `.stagger` in `globals.css` |
 | Validation | Zod (shared schemas in `src/lib/schemas.ts`) |
 | ORM / DB | Prisma 7 + PostgreSQL via `@prisma/adapter-pg`. Client is generated into `src/generated/prisma` (gitignored; run `prisma generate`). |
 | Auth | Better Auth (email + password, admin plugin, Prisma adapter) |
@@ -120,16 +120,16 @@ roronoa/
 ├── public/
 ├── src/
 │   ├── app/                    # routes (App Router)
-│   │   ├── (auth)/             # login, register
+│   │   ├── (auth)/             # login, register, verify-email (shared two-column layout)
 │   │   ├── (user)/             # any logged-in user: found/, lost/, my-reports/
 │   │   ├── admin/              # admin only: handovers/, inventory/, lost-reports/
-│   │   ├── verify-email/       # "check your inbox" page
 │   │   └── api/
 │   │       ├── auth/[...all]/        # Better Auth handler
 │   │       └── uploads/found-image/  # found-item photo upload
 │   ├── actions/                # server actions = all mutations
 │   ├── queries/                # read helpers used by server components
 │   ├── components/             # ui/ (shadcn) + feature components
+│   ├── assets/                 # static images (campus-map.jpg: auth panel art, logo.svg: wordmark)
 │   ├── lib/                    # db, auth, guards, storage, report-id, audit, schemas
 │   └── proxy.ts                # redirects users without a session cookie (Next 16 name for middleware)
 ├── prisma.config.ts            # Prisma 7 config (datasource URL, seed command)
@@ -250,7 +250,7 @@ Debugging: send failures are logged as `mail failed: Brevo <status>: ...` in the
 Possible later change: replace the link with a 6-digit code (Better Auth `emailOTP` plugin). It avoids links opening in the wrong browser or device, but it needs a code-entry page and attempt limits. Not needed for Sprint 1.
 
 **Protection layers**
-1. `src/proxy.ts`: redirects requests with no session cookie to `/login` for `/found`, `/lost`, `/my-reports`, `/admin`. Cookie presence only, so it is not a security check.
+1. `src/proxy.ts`: redirects requests with no session cookie to `/login` for `/` (signed-out visitors land on the login page), `/found`, `/lost`, `/my-reports`, `/admin`. Cookie presence only, so it is not a security check.
 2. `requireUser()` / `requireAdmin()` in `src/lib/guards.ts`: validate the session server-side and redirect. Call one at the top of every protected page and **every server action and query**. This is the layer that counts.
 
 Reading the session (`getSession()`) uses `headers()`, so with Cache Components enabled any component that calls it must sit inside `<Suspense>` (see `src/app/page.tsx`) or the build fails.
