@@ -6,7 +6,7 @@ import { CreateBucketCommand, S3Client } from "@aws-sdk/client-s3";
 import { mock } from "bun:test";
 
 const DATABASE_URL =
-  process.env.TEST_DATABASE_URL ?? "postgresql://roronoa:roronoa@localhost:5432/roronoa_test";
+  process.env.TEST_DATABASE_URL ?? "postgresql://roronoa:roronoa@localhost:5433/roronoa_test";
 // The tests wipe every table, so refuse anything that is not clearly a test database.
 if (!new URL(DATABASE_URL).pathname.endsWith("_test"))
   throw new Error("TEST_DATABASE_URL must name a database ending in _test");

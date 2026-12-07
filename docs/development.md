@@ -64,7 +64,7 @@ Defined in `docker-compose.yml`:
 
 | Service | Image | Ports | Notes |
 |---|---|---|---|
-| `db` | `postgres:16-alpine` | 5432 | user/pass/db all `roronoa` |
+| `db` | `postgres:16-alpine` | 5433 | user/pass/db all `roronoa`; 5433 avoids a host PostgreSQL on 5432 |
 | `s3` | `rustfs/rustfs` | 9000 (API), 9001 (console) | S3-compatible stand-in for Cloudflare R2. Create the bucket with `bun run s3:init`. |
 
 - Stop with `bun db:down` to keep local data. Wipe data too: `docker compose down -v`.
