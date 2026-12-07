@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist_Mono, Instrument_Sans, Newsreader } from "next/font/google";
+import { Fredoka, Geist_Mono, Instrument_Sans, Newsreader, Nunito } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
@@ -11,6 +11,17 @@ const sans = Instrument_Sans({
 const display = Newsreader({
   variable: "--font-newsreader",
   style: ["normal", "italic"],
+  subsets: ["latin"],
+});
+
+const playful = Fredoka({
+  variable: "--font-fredoka",
+  weight: ["400", "500", "600", "700"],
+  subsets: ["latin"],
+});
+
+const body = Nunito({
+  variable: "--font-nunito",
   subsets: ["latin"],
 });
 
@@ -28,7 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${sans.variable} ${display.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${sans.variable} ${display.variable} ${playful.variable} ${body.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         {children}

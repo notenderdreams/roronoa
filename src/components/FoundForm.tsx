@@ -16,7 +16,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { CATEGORY_LABELS, foundReportSchema, ITEM_CATEGORIES } from "@/lib/schemas";
 
 const MAX_PHOTO_SIZE = 4 * 1024 * 1024;
-const control = "h-10 bg-card";
+const control = "h-11";
 
 // <input type="datetime-local"> gives device-local time; the server schema wants ISO.
 const formSchema = foundReportSchema.extend({
@@ -44,7 +44,8 @@ async function uploadPhoto(file: File): Promise<{ imageKey: string } | { error: 
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="border-t pt-4 text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
+    <h2 className="flex items-center gap-2 border-t border-white/60 pt-5 font-display text-xs font-bold uppercase tracking-[0.16em] text-[#b35a1c]">
+      <span className="size-1.5 rounded-full bg-[#f97316]" aria-hidden />
       {children}
     </h2>
   );
@@ -98,22 +99,23 @@ export function FoundForm() {
   if (done) {
     return (
       <section aria-live="polite" className="animate-in fade-in slide-in-from-bottom-2">
-        <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
+        <p className="flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.16em] text-[#b35a1c]">
+          <span className="size-1.5 rounded-full bg-[#f97316]" aria-hidden />
           Report submitted
         </p>
-        <p className="mt-3 font-heading text-5xl tabular-nums tracking-tight sm:text-6xl">
+        <p className="mt-3 font-display text-5xl font-bold tabular-nums tracking-[-0.03em] text-[#24211c] sm:text-6xl">
           {done.reportId}
         </p>
-        <p className="mt-6 max-w-prose leading-relaxed text-muted-foreground">
+        <p className="mt-5 max-w-prose font-semibold text-[#797267] leading-relaxed">
           Hand the item to an administrator and quote this number. The report stays awaiting
           handover until they confirm they hold it.
         </p>
-        <dl className="mt-8 grid grid-cols-[7rem_1fr] gap-y-3 border-t pt-6 text-sm">
-          <dt className="text-muted-foreground">Item</dt>
+        <dl className="glass-inset mt-7 grid grid-cols-[7rem_1fr] gap-y-3 rounded-2xl p-4 font-semibold text-sm">
+          <dt className="text-[#8a8377]">Item</dt>
           <dd>{done.name}</dd>
-          <dt className="text-muted-foreground">Category</dt>
+          <dt className="text-[#8a8377]">Category</dt>
           <dd>{CATEGORY_LABELS[done.category]}</dd>
-          <dt className="text-muted-foreground">Place</dt>
+          <dt className="text-[#8a8377]">Place</dt>
           <dd>{done.location}</dd>
         </dl>
         <div className="mt-10 flex flex-wrap gap-3">
@@ -150,7 +152,7 @@ export function FoundForm() {
   const locationError = e.latitude?.message ?? e.longitude?.message;
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-10">
+    <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-8">
       <div className="space-y-6">
         <SectionLabel>The item</SectionLabel>
         <FieldGroup>
@@ -170,7 +172,7 @@ export function FoundForm() {
             <select
               id="category"
               defaultValue=""
-              className="h-10 w-full rounded-lg border border-input bg-card px-2.5 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive"
+              className="glass-field h-11 w-full rounded-2xl px-3 font-body text-sm font-semibold text-[#3d3831] outline-none focus-visible:border-[#f97316]/50 focus-visible:ring-4 focus-visible:ring-[#f97316]/20 aria-invalid:border-destructive"
               aria-invalid={!!e.category}
               {...register("category")}
             >
@@ -189,7 +191,7 @@ export function FoundForm() {
             <FieldLabel htmlFor="description">Description</FieldLabel>
             <Textarea
               id="description"
-              className="min-h-24 bg-card"
+              className="min-h-28"
               placeholder="Colour, brand, marks, what is inside. Leave out details only the owner would know."
               aria-invalid={!!e.description}
               {...register("description")}

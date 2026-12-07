@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
+import { ScanLine } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { confirmHandover, returnItem } from "@/actions/handover";
@@ -36,12 +37,7 @@ export function ConfirmHandoverButton({ reportId, itemName }: ConfirmHandoverBut
   };
 
   return (
-    <Button
-      size="sm"
-      onClick={handleConfirm}
-      disabled={isPending}
-      className="whitespace-nowrap font-medium"
-    >
+    <Button size="sm" onClick={handleConfirm} disabled={isPending} className="whitespace-nowrap">
       {isPending ? "Confirming…" : "Confirm Receipt"}
     </Button>
   );
@@ -80,7 +76,7 @@ export function ReturnItemButton({ reportId, itemName }: ReturnItemButtonProps) 
       variant="outline"
       onClick={handleReturn}
       disabled={isPending}
-      className="whitespace-nowrap font-medium border-emerald-500/40 text-emerald-700 hover:bg-emerald-50 dark:text-emerald-400 dark:hover:bg-emerald-950/40"
+      className="whitespace-nowrap text-[#b35a1c]"
     >
       {isPending ? "Marking…" : "Mark as Returned"}
     </Button>
@@ -112,14 +108,20 @@ export function QuickConfirmBar() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex flex-col gap-2 rounded-lg border bg-card p-4 sm:flex-row sm:items-center sm:justify-between"
+      className="glass-panel flex flex-col gap-3 rounded-3xl p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5"
     >
-      <div className="flex-1">
-        <h3 className="font-semibold text-sm">Quick Confirm by Report ID</h3>
-        <p className="text-muted-foreground text-xs">
-          Directly confirm handover when a finder brings in an item with their report reference
-          code.
-        </p>
+      <div className="flex flex-1 items-start gap-3">
+        <span className="grid size-10 shrink-0 place-items-center rounded-2xl border border-white/90 bg-gradient-to-br from-[#fff8f1] to-[#ffe0c4] text-[#f97316] shadow-[inset_0_-3px_0_rgba(90,84,74,0.08)]">
+          <ScanLine className="size-5" aria-hidden />
+        </span>
+        <div>
+          <h2 className="font-display font-semibold text-[#3d3831] text-base">
+            Quick confirm by report ID
+          </h2>
+          <p className="font-semibold text-[#797267] text-xs">
+            Directly confirm handover when a finder brings in an item with their reference code.
+          </p>
+        </div>
       </div>
       <div className="flex items-center gap-2">
         <Input
@@ -127,7 +129,7 @@ export function QuickConfirmBar() {
           value={reportIdInput}
           onChange={(e) => setReportIdInput(e.target.value)}
           disabled={isPending}
-          className="h-9 w-48 font-mono text-sm uppercase"
+          className="h-10 w-52 font-mono text-sm uppercase"
         />
         <Button size="sm" type="submit" disabled={isPending || !reportIdInput.trim()}>
           {isPending ? "Confirming…" : "Confirm"}

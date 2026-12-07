@@ -246,11 +246,12 @@ export function LoginForm() {
   );
 }
 
-export function SignOutButton() {
+export function SignOutButton({ className }: { className?: string } = {}) {
   const router = useRouter();
   return (
     <Button
       variant="outline"
+      className={className}
       onClick={async () => {
         await authClient.signOut();
         router.push("/login");

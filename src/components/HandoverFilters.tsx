@@ -6,6 +6,13 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { CATEGORY_LABELS, ITEM_CATEGORIES } from "@/lib/schemas";
 
+const chip =
+  "rounded-full border px-3 py-1.5 font-display text-[11px] font-semibold transition-all";
+const activeChip =
+  "border-[#d35a0b] border-b-[3px] bg-gradient-to-b from-[#fb923c] to-[#f97316] text-[#2b1a0c] shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_8px_16px_-12px_rgba(249,115,22,0.8)]";
+const idleChip =
+  "border-white/70 bg-white/30 text-[#6b655b] hover:bg-white/60 hover:text-[#24211c]";
+
 export function HandoverFilters({ basePath }: { basePath: string }) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -46,13 +53,13 @@ export function HandoverFilters({ basePath }: { basePath: string }) {
   const hasActiveFilters = Boolean(currentSearch || (currentCategory && currentCategory !== "ALL"));
 
   return (
-    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div className="glass-panel flex flex-col gap-3 rounded-3xl p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
       <form onSubmit={handleSearchSubmit} className="flex flex-1 items-center gap-2">
         <Input
-          placeholder="Search by name, report ID, student ID, or location…"
+          placeholder="Search name, report ID, student ID or location…"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="h-9 max-w-md text-sm"
+          className="h-10 max-w-md text-sm"
           disabled={isPending}
         />
         <Button size="sm" type="submit" variant="secondary" disabled={isPending}>
@@ -69,11 +76,7 @@ export function HandoverFilters({ basePath }: { basePath: string }) {
         <button
           type="button"
           onClick={() => handleCategoryChange("ALL")}
-          className={`rounded-full px-2.5 py-1 text-xs font-medium transition-colors ${
-            currentCategory === "ALL"
-              ? "bg-primary text-primary-foreground"
-              : "bg-muted text-muted-foreground hover:bg-muted/80"
-          }`}
+          className={`${chip} ${currentCategory === "ALL" ? activeChip : idleChip}`}
         >
           All
         </button>
@@ -82,11 +85,7 @@ export function HandoverFilters({ basePath }: { basePath: string }) {
             key={cat}
             type="button"
             onClick={() => handleCategoryChange(cat)}
-            className={`rounded-full px-2.5 py-1 text-xs font-medium transition-colors ${
-              currentCategory === cat
-                ? "bg-primary text-primary-foreground"
-                : "bg-muted text-muted-foreground hover:bg-muted/80"
-            }`}
+            className={`${chip} ${currentCategory === cat ? activeChip : idleChip}`}
           >
             {CATEGORY_LABELS[cat]}
           </button>

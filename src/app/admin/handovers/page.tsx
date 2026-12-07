@@ -2,6 +2,7 @@
 import { formatCategoryLabel } from "@/lib/report-status";
 import Link from "next/link";
 import { Suspense } from "react";
+import { ArrowRight, PackageCheck, ScanLine, Sparkles } from "lucide-react";
 import { getPendingHandovers } from "@/queries/handover";
 import { requireAdmin } from "@/lib/guards";
 import { ConfirmHandoverButton, QuickConfirmBar } from "@/components/HandoverActions";
@@ -23,63 +24,56 @@ async function PendingHandoversContent({ searchParams }: PageProps) {
   const items = await getPendingHandovers({ search, category });
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+    <div className="space-y-5">
+      <section className="glass-panel flex flex-col gap-4 rounded-3xl p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
         <div>
-          <div className="flex items-center gap-3">
-            <h1 className="text-2xl font-bold tracking-tight">Pending Physical Handovers</h1>
-            <Badge variant="secondary" className="font-mono text-xs">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/45 px-3 py-1.5 font-display text-[10px] font-semibold uppercase tracking-[0.14em] text-[#a34510] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]">
+            <Sparkles className="size-3.5 text-[#f97316]" aria-hidden />
+            Custody intake
+          </span>
+          <div className="mt-2 flex flex-wrap items-center gap-2.5">
+            <h1 className="font-display text-4xl font-bold tracking-[-0.03em] text-[#24211c]">
+              Pending Handovers
+            </h1>
+            <Badge variant="secondary">
               {items.length} {items.length === 1 ? "item" : "items"}
             </Badge>
           </div>
-          <p className="text-sm text-muted-foreground">
-            Items reported by campus finders awaiting physical receipt and verification at the
+          <p className="mt-1 max-w-2xl font-semibold text-[#797267] text-sm">
+            Items reported by campus finders, waiting for physical receipt and verification at the
             administration office.
           </p>
         </div>
-        <Button asChild variant="outline" size="sm">
-          <Link href="/admin/inventory">View Confirmed Inventory →</Link>
+        <Button asChild variant="outline" size="sm" className="self-start sm:self-auto">
+          <Link href="/admin/inventory">
+            View Confirmed Inventory
+            <ArrowRight className="size-3.5" aria-hidden />
+          </Link>
         </Button>
-      </div>
+      </section>
 
-      {/* Quick confirm action bar */}
       <QuickConfirmBar />
 
-      {/* Search and category filters */}
       <Suspense fallback={null}>
         <HandoverFilters basePath="/admin/handovers" />
       </Suspense>
 
-      {/* Item List / Cards */}
       {items.length === 0 ? (
-        <Card className="flex flex-col items-center justify-center p-12 text-center">
-          <div className="rounded-full bg-muted p-4">
-            <svg
-              className="h-8 w-8 text-muted-foreground"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="1.5"
-                d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"
-              />
-            </svg>
+        <Card className="flex flex-col items-center justify-center px-6 py-14 text-center">
+          <div className="grid size-20 place-items-center rounded-3xl border border-white/80 bg-gradient-to-br from-[#fff8f1] to-[#ffe0c4] shadow-[inset_0_-4px_0_rgba(90,84,74,0.08)]">
+            <PackageCheck className="size-9 text-[#f97316]" aria-hidden />
           </div>
-          <h3 className="mt-4 font-semibold text-lg">No pending handovers</h3>
-          <p className="mt-1 max-w-sm text-sm text-muted-foreground">
+          <h2 className="mt-5 font-display text-2xl font-bold text-[#24211c]">All clear!</h2>
+          <p className="mt-2 max-w-md font-semibold text-[#797267] text-sm leading-relaxed">
             {search || (category && category !== "ALL")
               ? "No items match your active search filter. Try clearing your filters."
-              : "All reported found items have either been confirmed into custody or no new items have been reported yet."}
+              : "Every reported found item is already in custody. New handovers will land here."}
           </p>
         </Card>
       ) : (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {items.map((item) => (
-            <Card key={item.id} className="flex flex-col justify-between overflow-hidden pt-0">
+            <Card key={item.id} className="justify-between pt-0">
               <div>
                 {item.imageUrl ? (
                   <div className="relative h-48 w-full overflow-hidden bg-muted">
@@ -90,40 +84,43 @@ async function PendingHandoversContent({ searchParams }: PageProps) {
                     />
                   </div>
                 ) : (
-                  <div className="flex h-32 w-full items-center justify-center bg-muted/50 text-muted-foreground text-xs">
+                  <div className="flex h-32 w-full items-center justify-center bg-white/25 font-display text-[11px] font-semibold uppercase tracking-[0.12em] text-[#8a8377]">
+                    <ScanLine className="mr-2 size-4 text-[#f97316]" aria-hidden />
                     No image uploaded
                   </div>
                 )}
 
                 <CardHeader className="space-y-1.5 pb-2">
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono font-semibold text-xs tracking-wide text-primary">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-mono font-semibold text-[11px] tracking-wide text-[#b35a1c]">
                       {item.reportId}
                     </span>
-                    <Badge variant="outline" className="text-[11px] uppercase">
-                      {formatCategoryLabel(item.category)}
-                    </Badge>
+                    <Badge variant="outline">{formatCategoryLabel(item.category)}</Badge>
                   </div>
-                  <h2 className="line-clamp-1 font-semibold text-base">{item.name}</h2>
+                  <h2 className="line-clamp-1 font-display text-xl font-semibold text-[#24211c]">
+                    {item.name}
+                  </h2>
                 </CardHeader>
 
                 <CardContent className="space-y-3 text-xs">
-                  <p className="line-clamp-2 text-muted-foreground">{item.description}</p>
+                  <p className="line-clamp-2 font-semibold text-[#797267]">{item.description}</p>
 
-                  <div className="space-y-1 rounded-md bg-muted/40 p-2.5">
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Found at:</span>
-                      <span className="font-medium text-foreground">{item.location}</span>
+                  <div className="glass-inset space-y-2 rounded-2xl p-3">
+                    <div className="flex justify-between gap-3">
+                      <span className="font-semibold text-[#8a8377]">Found at</span>
+                      <span className="text-right font-semibold text-[#3d3831]">
+                        {item.location}
+                      </span>
                     </div>
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Found date:</span>
-                      <span className="font-medium text-foreground">
+                    <div className="flex justify-between gap-3">
+                      <span className="font-semibold text-[#8a8377]">Found date</span>
+                      <span className="font-semibold text-[#3d3831]">
                         {new Date(item.foundAt).toLocaleDateString()}
                       </span>
                     </div>
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Finder:</span>
-                      <span className="font-medium text-foreground">
+                    <div className="flex justify-between gap-3">
+                      <span className="font-semibold text-[#8a8377]">Finder</span>
+                      <span className="text-right font-semibold text-[#3d3831]">
                         {item.finder.name} ({item.finder.studentId})
                       </span>
                     </div>
@@ -131,9 +128,12 @@ async function PendingHandoversContent({ searchParams }: PageProps) {
                 </CardContent>
               </div>
 
-              <CardFooter className="border-t bg-muted/10 pt-3">
+              <CardFooter className="pt-3">
                 <div className="flex w-full items-center justify-between gap-2">
-                  <Badge variant="secondary" className="text-[11px]">
+                  <Badge
+                    variant="outline"
+                    className="border-[#f97316]/30 bg-[#fff1e6]/70 text-[#a34510]"
+                  >
                     Pending Handover
                   </Badge>
                   <ConfirmHandoverButton reportId={item.reportId} itemName={item.name} />
@@ -151,7 +151,7 @@ export default function PendingHandoversPage(props: PageProps) {
   return (
     <Suspense
       fallback={
-        <p className="text-center text-sm text-muted-foreground">Loading pending handovers…</p>
+        <div className="glass-panel mx-auto h-96 max-w-4xl animate-pulse rounded-3xl motion-reduce:animate-none" />
       }
     >
       <PendingHandoversContent {...props} />

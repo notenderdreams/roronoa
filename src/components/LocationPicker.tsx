@@ -1,17 +1,9 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useCallback, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { CAMPUS_CENTER } from "@/lib/campus";
-import type { LatLng } from "./LocationMap";
-
-const LocationMap = dynamic(() => import("./LocationMap"), {
-  ssr: false,
-  loading: () => (
-    <div className="h-full w-full animate-pulse bg-muted motion-reduce:animate-none" />
-  ),
-});
+import LocationMap, { type LatLng } from "./LocationMap";
 
 type Status = "locating" | "located" | "unavailable";
 

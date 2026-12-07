@@ -20,6 +20,13 @@ const STATUS_OPTIONS = [
   { value: "IN_CUSTODY", label: "In Custody" },
 ] as const;
 
+const chip =
+  "rounded-full border px-3 py-1.5 font-display text-[11px] font-semibold transition-all";
+const activeChip =
+  "border-[#d35a0b] border-b-[3px] bg-gradient-to-b from-[#fb923c] to-[#f97316] text-[#2b1a0c] shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_8px_16px_-12px_rgba(249,115,22,0.8)]";
+const idleChip =
+  "border-white/70 bg-white/30 text-[#6b655b] hover:bg-white/60 hover:text-[#24211c]";
+
 export function ReportStatusFilters({ basePath }: { basePath: string }) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -62,7 +69,7 @@ export function ReportStatusFilters({ basePath }: { basePath: string }) {
   );
 
   return (
-    <div className="space-y-3 rounded-lg border bg-card p-4">
+    <div className="glass-panel space-y-3 rounded-3xl p-4 sm:p-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-1.5">
           {TYPE_OPTIONS.map((opt) => (
@@ -71,11 +78,7 @@ export function ReportStatusFilters({ basePath }: { basePath: string }) {
               type="button"
               onClick={() => applyFilters(opt.value, currentStatus, search)}
               disabled={isPending}
-              className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
-                currentType === opt.value
-                  ? "bg-primary text-primary-foreground"
-                  : "bg-muted text-muted-foreground hover:bg-muted/80"
-              }`}
+              className={`${chip} ${currentType === opt.value ? activeChip : idleChip}`}
             >
               {opt.label}
             </button>
@@ -84,10 +87,10 @@ export function ReportStatusFilters({ basePath }: { basePath: string }) {
 
         <form onSubmit={handleSearchSubmit} className="flex flex-1 items-center gap-2 sm:max-w-md">
           <Input
-            placeholder="Search by report ID, item name, or location…"
+            placeholder="Search report ID, item or location…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="h-9 text-sm"
+            className="h-10 text-sm"
             disabled={isPending}
           />
           <Button size="sm" type="submit" variant="secondary" disabled={isPending}>
@@ -101,18 +104,18 @@ export function ReportStatusFilters({ basePath }: { basePath: string }) {
         </form>
       </div>
 
-      <div className="flex flex-wrap items-center gap-1.5 border-t pt-3">
-        <span className="mr-1 text-xs text-muted-foreground">Status:</span>
+      <div className="flex flex-wrap items-center gap-1.5 border-t border-white/60 pt-3">
+        <span className="mr-1 font-display text-[10px] font-semibold uppercase tracking-[0.12em] text-[#8a8377]">
+          Status
+        </span>
         {STATUS_OPTIONS.map((opt) => (
           <button
             key={opt.value}
             type="button"
             onClick={() => applyFilters(currentType, opt.value, search)}
             disabled={isPending}
-            className={`rounded-full px-2.5 py-0.5 text-xs font-medium transition-colors ${
-              currentStatus === opt.value
-                ? "bg-primary text-primary-foreground"
-                : "bg-muted text-muted-foreground hover:bg-muted/80"
+            className={`${chip} px-2.5 py-1 text-[10px] ${
+              currentStatus === opt.value ? activeChip : idleChip
             }`}
           >
             {opt.label}

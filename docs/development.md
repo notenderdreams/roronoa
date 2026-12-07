@@ -100,7 +100,7 @@ Local and production differ **only by these values**. No code changes between en
 | Runtime / tooling | Bun |
 | Styling / UI | Tailwind CSS 4, shadcn/ui **(planned)** |
 | Forms | react-hook-form + Zod resolver |
-| Maps | Leaflet + react-leaflet with OpenStreetMap tiles (no API key). Look: paper/ink theme in `globals.css`, Newsreader headings, Instrument Sans body. Intro animation: `.blur-in` / `.stagger` in `globals.css` |
+| Maps | Leaflet with OpenStreetMap tiles (no API key). Loaded inside an effect so Next 16's preserved client tree cannot reuse a destroyed map. Look: paper/ink theme in `globals.css`, Newsreader headings, Instrument Sans body. Intro animation: `.blur-in` / `.stagger` in `globals.css` |
 | Validation | Zod (shared schemas in `src/lib/schemas.ts`) |
 | ORM / DB | Prisma 7 + PostgreSQL via `@prisma/adapter-pg`. Client is generated into `src/generated/prisma` (gitignored; run `prisma generate`). |
 | Auth | Better Auth (email + password, admin plugin, Prisma adapter) |
@@ -292,6 +292,7 @@ CCTV analysis (object detection and tracking) is the one part likely to need a s
 - Next runs on the Bun runtime (`bun --bun next`). Turbopack renames externals with hashes that Bun can't resolve, so `next.config.ts` bundles `@prisma/client`, `@prisma/adapter-pg`, `pg`, `@aws-sdk/client-s3`, `@aws-sdk/s3-request-presigner` and `@aws-sdk/lib-storage` via `transpilePackages`. Don't remove them.
 - Prisma 7 does not read `.env` itself; `prisma.config.ts` imports `dotenv/config`.
 - Only one `next dev` per project directory. A second one exits with "Another next dev server is already running".
+- Leaflet must not be imported at module scope in a client component. Next 16 keeps client trees alive with React Activity, so a map instance can be reused after its DOM was destroyed. `LocationMap` imports Leaflet in an effect and calls `map.remove()` on cleanup.
 - Verification links are built from `BETTER_AUTH_URL`; set it to the real public URL when deploying or links will point at `localhost`.
 - `BETTER_AUTH_URL` must match the origin you browse on, or requests fail the origin check.
 
