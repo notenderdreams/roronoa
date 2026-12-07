@@ -1,19 +1,10 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Roronoa — Report found mock</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Roronoa — Report found mock</title>
+    <title>Roronoa — Admin pending handovers mock</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -36,8 +27,8 @@
         color: #3d3831;
         font-family: "Nunito", ui-rounded, system-ui, sans-serif;
         background:
-          radial-gradient(circle at 6% 22%, rgba(255, 255, 255, 0.9), transparent 25%),
-          radial-gradient(circle at 96% 72%, rgba(249, 115, 22, 0.08), transparent 26%),
+          radial-gradient(circle at 8% 20%, rgba(255, 255, 255, 0.9), transparent 26%),
+          radial-gradient(circle at 96% 62%, rgba(249, 115, 22, 0.08), transparent 28%),
           #f1eee8;
         overflow-x: hidden;
       }
@@ -50,7 +41,7 @@
         z-index: 0;
       }
       .orb-white { width: 380px; height: 380px; left: -150px; top: 100px; background: rgba(255, 255, 255, 0.7); }
-      .orb-orange { width: 400px; height: 400px; right: -180px; top: 32%; background: rgba(249, 115, 22, 0.1); }
+      .orb-orange { width: 420px; height: 420px; right: -180px; top: 34%; background: rgba(249, 115, 22, 0.1); }
 
       .glass {
         border: 1px solid rgba(255, 255, 255, 0.9);
@@ -155,16 +146,17 @@
         margin: 0 auto;
         padding: 30px 56px 60px;
         display: grid;
-        grid-template-columns: 380px minmax(0, 1fr);
-        align-items: start;
-        gap: 40px;
+        gap: 20px;
       }
 
-      .side {
-        position: sticky;
-        top: 96px;
+      .page-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 26px 30px;
         border-radius: 30px;
-        padding: 28px;
       }
       .eyebrow {
         display: inline-flex;
@@ -182,189 +174,29 @@
         color: #a34510;
       }
       .eyebrow svg { width: 14px; height: 14px; color: var(--orange); }
+      .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 10px; }
       h1 {
-        margin: 13px 0 0;
-        font-family: "Fredoka", sans-serif;
-        font-size: 44px;
-        font-weight: 700;
-        line-height: 1.02;
-        letter-spacing: -0.03em;
-        color: var(--ink);
-      }
-      .side-copy { margin: 12px 0 0; font-size: 14px; font-weight: 600; line-height: 1.55; color: var(--muted); }
-      .steps { display: grid; gap: 10px; margin-top: 24px; }
-      .step {
-        display: flex;
-        gap: 12px;
-        padding: 12px;
-        border-radius: 16px;
-        border: 1px solid rgba(255, 255, 255, 0.8);
-        background: rgba(255, 255, 255, 0.48);
-        box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(74, 68, 59, 0.035);
-        font-size: 14px;
-        font-weight: 600;
-        line-height: 1.45;
-        color: var(--ink-soft);
-      }
-      .num {
-        display: grid;
-        place-items: center;
-        flex: 0 0 auto;
-        width: 32px;
-        height: 32px;
-        border-radius: 11px;
-        border: 1px solid rgba(255, 255, 255, 0.9);
-        background: linear-gradient(145deg, #fff8f1, #ffe1c7);
-        color: #b35a1c;
-        font-family: "Fredoka", sans-serif;
-        font-size: 11px;
-        font-weight: 600;
-        box-shadow: inset 0 -2px 0 rgba(90, 84, 74, 0.08);
-      }
-      .reporter {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        margin-top: 22px;
-        padding: 14px;
-        border-radius: 16px;
-        border: 1px solid rgba(255, 255, 255, 0.8);
-        background: rgba(255, 255, 255, 0.48);
-      }
-      .avatar {
-        display: grid;
-        place-items: center;
-        width: 42px;
-        height: 42px;
-        border-radius: 14px;
-        background: linear-gradient(145deg, #4d4942, #24211c);
-        color: #fff;
-        font-family: "Fredoka", sans-serif;
-        font-size: 17px;
-        font-weight: 600;
-        box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.22);
-      }
-      .reporter-label {
-        display: flex;
-        align-items: center;
-        gap: 5px;
         margin: 0;
         font-family: "Fredoka", sans-serif;
-        font-size: 10px;
-        font-weight: 600;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        color: #8a8377;
-      }
-      .reporter-label svg { width: 12px; height: 12px; }
-      .reporter-name { margin: 1px 0 0; font-family: "Fredoka", sans-serif; font-size: 14px; font-weight: 600; color: #3d3831; }
-      .reporter-id { margin: 0; font-family: ui-monospace, monospace; font-size: 11px; font-weight: 600; color: #8a8377; }
-      .trust { display: flex; align-items: center; gap: 6px; margin: 16px 0 0; font-size: 11px; font-weight: 700; color: #857e72; }
-      .trust svg { width: 14px; height: 14px; color: #a45a26; }
-
-      .form-panel { border-radius: 30px; padding: 30px; }
-      .section-label {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        margin: 0 0 22px;
-        font-family: "Fredoka", sans-serif;
-        font-size: 11px;
+        font-size: 46px;
         font-weight: 700;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        color: #b35a1c;
+        letter-spacing: -0.035em;
+        color: var(--ink);
       }
-      .section-label::before { content: ""; width: 6px; height: 6px; border-radius: 999px; background: var(--orange); }
-      .field { margin-bottom: 20px; }
-      .field label {
-        display: block;
-        margin-bottom: 8px;
-        font-family: "Fredoka", sans-serif;
-        font-size: 15px;
-        font-weight: 600;
-        color: #3d3831;
-      }
-      .input, .textarea, .select {
-        width: 100%;
-        border-radius: 16px;
-        padding: 0 14px;
-        color: #3d3831;
-        font-family: "Nunito", sans-serif;
-        font-size: 14px;
-        font-weight: 600;
-        outline: none;
-      }
-      .input, .select { height: 46px; }
-      .textarea { min-height: 112px; padding-top: 12px; resize: vertical; }
-      .select {
-        appearance: none;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b655b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-        background-repeat: no-repeat;
-        background-position: right 14px center;
-      }
-      .help { margin: 8px 0 0; font-size: 12px; font-weight: 600; color: #797267; }
-      .file-row {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        height: 46px;
-        padding: 0 14px;
-        border-radius: 16px;
-      }
-      .file-pill {
-        border-radius: 10px;
-        background: rgba(255, 255, 255, 0.74);
-        padding: 5px 10px;
+      .count {
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        background: rgba(255, 255, 255, 0.5);
         font-family: "Fredoka", sans-serif;
         font-size: 11px;
-        font-weight: 600;
-        color: #4c463e;
+        font-weight: 500;
+        color: #5d574e;
       }
-      .file-name { font-size: 13px; font-weight: 600; color: #797267; }
-      .divider { height: 1px; background: rgba(255, 255, 255, 0.65); margin: 28px 0; }
-      .map-box {
-        position: relative;
-        height: 230px;
-        overflow: hidden;
-        border-radius: 16px;
-        border: 1px solid rgba(255, 255, 255, 0.9);
-        background: #e8e5de;
-      }
-      .map-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-      .map-pin {
-        position: absolute;
-        left: 50%;
-        top: 50%;
-        width: 18px;
-        height: 18px;
-        transform: translate(-50%, -50%);
-        border-radius: 999px;
-        border: 3px solid #fff;
-        background: #e4572e;
-        box-shadow: 0 0 0 2px rgba(228, 87, 46, 0.35);
-      }
-      .map-zoom {
-        position: absolute;
-        left: 10px;
-        top: 10px;
-        width: 34px;
-        border-radius: 10px;
-        overflow: hidden;
-        border: 1px solid rgba(0, 0, 0, 0.14);
-        background: rgba(255, 255, 255, 0.92);
-        font-family: "Fredoka", sans-serif;
-        text-align: center;
-        color: #3d3831;
-      }
-      .map-zoom span { display: block; height: 30px; line-height: 30px; font-size: 18px; }
-      .map-zoom span + span { border-top: 1px solid rgba(0, 0, 0, 0.12); }
-      .map-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
-      .map-status { margin-left: auto; font-family: ui-monospace, monospace; font-size: 11px; font-weight: 600; color: #8a8377; }
-      .btn {
+      .page-copy { margin: 8px 0 0; max-width: 760px; font-size: 14px; font-weight: 600; color: var(--muted); }
+      .outline-btn {
         display: inline-flex;
         align-items: center;
-        justify-content: center;
         gap: 8px;
         height: 42px;
         padding: 0 16px;
@@ -376,34 +208,214 @@
         font-size: 12px;
         font-weight: 600;
         color: #4c463e;
-      }
-      .btn-primary {
-        border-color: #d35a0b;
-        border-bottom: 4px solid #a83c02;
-        background: linear-gradient(180deg, #fb923c, #f97316);
-        color: #2b1a0c;
-        box-shadow: 0 12px 22px -14px rgba(249, 115, 22, 0.8);
-      }
-      .submit {
-        height: 50px;
-        margin-top: 8px;
-        padding: 0 26px;
-        border-radius: 16px;
-        font-size: 14px;
+        text-decoration: none;
       }
 
-      @media (max-width: 980px) {
-        .wrap { grid-template-columns: 1fr; padding: 24px 20px 48px; gap: 20px; }
-        .side { position: static; }
-        .nav-inner { padding: 12px 20px; }
-        .nav-right { width: 100%; justify-content: flex-end; }
+      .quick {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 18px 22px;
+        border-radius: 24px;
       }
-      @media (max-width: 640px) {
+      .quick-left { display: flex; align-items: flex-start; gap: 14px; }
+      .quick-icon {
+        display: grid;
+        place-items: center;
+        flex: 0 0 auto;
+        width: 42px;
+        height: 42px;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.92);
+        background: linear-gradient(145deg, #fff8f1, #ffe0c4);
+        color: var(--orange);
+        box-shadow: inset 0 -3px 0 rgba(90, 84, 74, 0.08);
+      }
+      .quick-icon svg { width: 21px; height: 21px; }
+      .quick h2 { margin: 0; font-family: "Fredoka", sans-serif; font-size: 16px; font-weight: 600; color: #3d3831; }
+      .quick p { margin: 2px 0 0; font-size: 12px; font-weight: 600; color: var(--muted); }
+      .quick-form { display: flex; align-items: center; gap: 9px; }
+      .report-input {
+        width: 220px;
+        height: 42px;
+        padding: 0 14px;
+        border-radius: 14px;
+        font-family: ui-monospace, monospace;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #3d3831;
+        outline: none;
+      }
+      .report-input::placeholder { color: #9a9388; text-transform: none; letter-spacing: 0; }
+      .confirm-disabled {
+        height: 42px;
+        padding: 0 16px;
+        border-radius: 14px;
+        border: 1px solid #e6a678;
+        border-bottom: 4px solid #d28b57;
+        background: linear-gradient(180deg, #f9bc8d, #f3a66d);
+        font-family: "Fredoka", sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        color: #8a4a1f;
+        opacity: 0.9;
+      }
+
+      .filters {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+        padding: 18px 20px;
+        border-radius: 24px;
+      }
+      .search-form { display: flex; align-items: center; gap: 8px; flex: 0 1 430px; }
+      .search {
+        width: 100%;
+        height: 42px;
+        padding: 0 14px;
+        border-radius: 14px;
+        font-family: "Nunito", sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        color: #3d3831;
+        outline: none;
+      }
+      .search-btn {
+        height: 42px;
+        padding: 0 16px;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        border-bottom: 3px solid rgba(83, 76, 66, 0.14);
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.76), rgba(255, 255, 255, 0.44));
+        font-family: "Fredoka", sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        color: #3d3831;
+      }
+      .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-left: auto; }
+      .chip {
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        background: rgba(255, 255, 255, 0.3);
+        font-family: "Fredoka", sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        color: #6b655b;
+      }
+      .chip.active {
+        border-color: #d35a0b;
+        border-bottom: 3px solid #a83c02;
+        background: linear-gradient(180deg, #fb923c, #f97316);
+        color: #2b1a0c;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.5),
+          0 8px 16px -12px rgba(249, 115, 22, 0.8);
+      }
+
+      .card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+      .item-card {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        border-radius: 26px;
+      }
+      .image-empty {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        height: 128px;
+        background: rgba(255, 255, 255, 0.25);
+        font-family: "Fredoka", sans-serif;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #8a8377;
+      }
+      .image-empty svg { width: 16px; height: 16px; color: var(--orange); }
+      .item-body { padding: 16px 18px 0; }
+      .item-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+      .report-id { font-family: ui-monospace, monospace; font-size: 11px; font-weight: 600; color: #b35a1c; }
+      .category {
+        padding: 5px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        background: rgba(255, 255, 255, 0.5);
+        font-family: "Fredoka", sans-serif;
+        font-size: 10px;
+        font-weight: 500;
+        color: #5d574e;
+      }
+      .item-title { margin: 10px 0 0; font-family: "Fredoka", sans-serif; font-size: 21px; font-weight: 600; color: var(--ink); }
+      .item-copy { margin: 6px 0 0; font-size: 12px; font-weight: 600; line-height: 1.5; color: var(--muted); }
+      .details {
+        margin-top: 14px;
+        padding: 12px;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        background: rgba(255, 255, 255, 0.48);
+        box-shadow: inset 0 1px 0 #fff;
+      }
+      .detail-row { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; }
+      .detail-row + .detail-row { margin-top: 7px; }
+      .detail-row dt { font-weight: 600; color: #8a8377; }
+      .detail-row dd { margin: 0; text-align: right; font-weight: 600; color: #3d3831; }
+      .item-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 16px;
+        padding: 13px 18px;
+        border-top: 1px solid rgba(255, 255, 255, 0.65);
+        background: rgba(255, 255, 255, 0.22);
+      }
+      .pending-badge {
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(249, 115, 22, 0.3);
+        background: rgba(255, 241, 230, 0.7);
+        font-family: "Fredoka", sans-serif;
+        font-size: 10px;
+        font-weight: 600;
+        color: #a34510;
+      }
+      .confirm-btn {
+        height: 40px;
+        padding: 0 18px;
+        border-radius: 14px;
+        border: 1px solid #d35a0b;
+        border-bottom: 4px solid #a83c02;
+        background: linear-gradient(180deg, #fb923c, #f97316);
+        box-shadow: 0 12px 22px -14px rgba(249, 115, 22, 0.8);
+        font-family: "Fredoka", sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        color: #2b1a0c;
+      }
+
+      @media (max-width: 1120px) {
+        .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .chips { margin-left: 0; }
         .nav-user { display: none; }
-        .brand { width: 128px; }
-        .form-panel { padding: 20px; }
-        .side { padding: 20px; }
+      }
+      @media (max-width: 760px) {
+        .wrap { padding: 20px 18px 42px; }
+        .nav-inner { padding: 12px 18px; }
+        .nav-right { width: 100%; justify-content: flex-end; }
         h1 { font-size: 38px; }
+        .card-grid { grid-template-columns: 1fr; }
+        .search-form { flex-basis: 100%; }
+        .quick-form { width: 100%; }
+        .report-input { flex: 1; width: auto; }
+        .page-head { padding: 22px; }
       }
     </style>
   </head>
@@ -416,9 +428,9 @@
         <img class="brand" src="../src/assets/logo.svg" alt="Roronoa" />
         <span class="role">Admin</span>
         <nav class="links">
-          <a class="nav-link active" href="#">Report Found</a>
-          <a class="nav-link" href="#">My Reports</a>
-          <a class="nav-link" href="#">Admin Panel</a>
+          <a class="nav-link active" href="#">Pending Handovers</a>
+          <a class="nav-link" href="#">Found Inventory</a>
+          <a class="nav-link" href="#">Manage Reports</a>
         </nav>
         <div class="nav-right">
           <span class="nav-user">Admin (admin@iut-dhaka.edu)</span>
@@ -428,140 +440,87 @@
     </header>
 
     <main class="wrap">
-      <aside class="side glass">
-        <span class="eyebrow">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z" /></svg>
-          Found something?
-        </span>
-
-        <h1>Report a found item</h1>
-        <p class="side-copy">A few quick details and the item can start its journey home.</p>
-
-        <div class="steps">
-          <div class="step"><span class="num">01</span><span>Describe the item and choose its category.</span></div>
-          <div class="step"><span class="num">02</span><span>Mark roughly where you found it on the map.</span></div>
-          <div class="step"><span class="num">03</span><span>Hand the item to an administrator and quote the report number you receive.</span></div>
+      <section class="page-head glass">
+        <div>
+          <span class="eyebrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z" /></svg>
+            Custody intake
+          </span>
+          <div class="title-row">
+            <h1>Pending Handovers</h1>
+            <span class="count">1 item</span>
+          </div>
+          <p class="page-copy">Items reported by campus finders, waiting for physical receipt and verification at the administration office.</p>
         </div>
+        <a class="outline-btn" href="#">
+          View Confirmed Inventory
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+        </a>
+      </section>
 
-        <div class="reporter">
-          <span class="avatar">A</span>
+      <section class="quick glass">
+        <div class="quick-left">
+          <span class="quick-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" /><circle cx="12" cy="12" r="3" /></svg>
+          </span>
           <div>
-            <p class="reporter-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></svg>Reporting as</p>
-            <p class="reporter-name">Admin</p>
-            <p class="reporter-id">ADMIN</p>
+            <h2>Quick confirm by report ID</h2>
+            <p>Directly confirm handover when a finder brings in an item with their reference code.</p>
           </div>
         </div>
-
-        <p class="trust">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V5l8-3 8 3Z" /><path d="m9 12 2 2 4-4" /></svg>
-          Private photos. Verified handovers.
-        </p>
-      </aside>
-
-      <section class="form-panel glass">
-        <h2 class="section-label">The item</h2>
-
-        <div class="field">
-          <label for="item-name">What is it</label>
-          <input class="input glass-field" id="item-name" placeholder="Black Casio calculator" />
+        <div class="quick-form">
+          <input class="report-input glass-field" placeholder="E.G. LF-2026-000001" />
+          <button class="confirm-disabled" type="button">Confirm</button>
         </div>
+      </section>
 
-        <div class="field">
-          <label for="category">Category</label>
-          <select class="select glass-field" id="category">
-            <option>Select a category</option>
-            <option>Electronics</option>
-            <option>Cards &amp; IDs</option>
-            <option>Keys</option>
-            <option>Books &amp; Stationery</option>
-            <option>Bags &amp; Wallets</option>
-            <option>Clothing &amp; Accessories</option>
-            <option>Documents</option>
-            <option>Other</option>
-          </select>
+      <section class="filters glass">
+        <div class="search-form">
+          <input class="search glass-field" placeholder="Search name, report ID, student ID or location..." />
+          <button class="search-btn" type="button">Search</button>
         </div>
-
-        <div class="field">
-          <label for="description">Description</label>
-          <textarea class="textarea glass-field" id="description" placeholder="Colour, brand, marks, what is inside. Leave out details only the owner would know."></textarea>
+        <div class="chips">
+          <button class="chip active" type="button">All</button>
+          <button class="chip" type="button">Electronics</button>
+          <button class="chip" type="button">Cards &amp; IDs</button>
+          <button class="chip" type="button">Keys</button>
+          <button class="chip" type="button">Books &amp; Stationery</button>
+          <button class="chip" type="button">Bags &amp; Wallets</button>
+          <button class="chip" type="button">Clothing &amp; Accessories</button>
+          <button class="chip" type="button">Documents</button>
+          <button class="chip" type="button">Other</button>
         </div>
+      </section>
 
-        <div class="field">
-          <label for="photo">Photo (optional)</label>
-          <div class="file-row glass-field" id="photo">
-            <span class="file-pill">Choose File</span>
-            <span class="file-name">No file chosen</span>
+      <section class="card-grid">
+        <article class="item-card glass">
+          <div class="image-empty">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" /></svg>
+            No image uploaded
           </div>
-          <p class="help">JPEG, PNG or WebP, up to 4 MB.</p>
-        </div>
 
-        <div class="divider"></div>
-        <h2 class="section-label">Where and when</h2>
+          <div class="item-body">
+            <div class="item-top">
+              <span class="report-id">LF-2026-000001</span>
+              <span class="category">Electronics</span>
+            </div>
+            <h2 class="item-title">Black HP 65W Laptop Charger</h2>
+            <p class="item-copy">Original HP blue-pin laptop charger left on study table 4 near the window.</p>
 
-        <div class="field">
-          <label for="found-on">Found on</label>
-          <input class="input glass-field" id="found-on" type="datetime-local" value="2026-12-07T07:12" />
-        </div>
-
-        <div class="field">
-          <label>Approximate location</label>
-          <p class="help" style="margin-top:-2px;margin-bottom:10px">Move the map until the marker sits where you found the item, then select the location.</p>
-          <div class="map-box">
-            <img src="../src/assets/campus-map.jpg" alt="Campus map" />
-            <div class="map-pin"></div>
-            <div class="map-zoom"><span>+</span><span>−</span></div>
+            <dl class="details">
+              <div class="detail-row"><dt>Found at</dt><dd>Library 2nd Floor Study Room</dd></div>
+              <div class="detail-row"><dt>Found date</dt><dd>11/23/2026</dd></div>
+              <div class="detail-row"><dt>Finder</dt><dd>Tanzim Ahmed (210041234)</dd></div>
+            </dl>
           </div>
-          <div class="map-actions">
-            <button class="btn btn-primary" type="button">Use this location</button>
-            <button class="btn" type="button">Use my position</button>
-            <span class="map-status">No location selected</span>
+
+          <div class="item-footer">
+            <span class="pending-badge">Pending Handover</span>
+            <button class="confirm-btn" type="button">Confirm Receipt</button>
           </div>
-        </div>
-
-        <div class="field">
-          <label for="place">Place</label>
-          <input class="input glass-field" id="place" placeholder="Second floor corridor, outside the library" />
-        </div>
-
-        <button class="btn btn-primary submit" type="button">Submit report</button>
+        </article>
       </section>
     </main>
   </body>
 </html>
 
-
-
-      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      :root {
-        --ink: #24211c;
-        --ink-soft: #5f5a51;
-        --muted: #797267;
-        --orange: #f97316;
-        --orange-deep: #b64008;
-      }
-
-      * { box-sizing: border-box; }
-      html, body { margin: 0; min-height: 100%; }
-      body {
-        min-height: 100vh;
-        color: #3d3831;
-        font-family: "Nunito", ui-rounded, system-ui, sans-serif;
-        background:
-          radial-gradient(circle at 6% 22%, rgba(255, 255, 255, 0.9), transparent 25%),
-          radial-gradient(circle at 96% 72%, rgba(249, 115, 22, 0.08), transparent 26%),
-          #f1eee8;
-        overflow-x: hidden;
-      }
-
-      .orb {
-        position: fixed;
-        border-radius: 999px;
-        filter: blur(100px);
-        pointer-events: none;
-        z-index: 0;
-      }
-      .orb-white { width: 380px; height: 380px; left: -150px; top: 100px; background: rgba(255, 255, 255, 0.7); }
-      .orb-orange { width: 400px; height: 400px; right
