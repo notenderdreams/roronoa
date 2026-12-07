@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { formatCategoryLabel } from "@/lib/report-status";
 import Link from "next/link";
 import { Suspense } from "react";
 import { getFoundInventory } from "@/queries/handover";
@@ -82,7 +83,7 @@ async function FoundInventoryContent({ searchParams }: PageProps) {
           {items.map((item) => (
             <Card
               key={item.id}
-              className="flex flex-col justify-between overflow-hidden border-emerald-500/20"
+              className="flex flex-col justify-between overflow-hidden border-emerald-500/20 pt-0"
             >
               <div>
                 {item.imageUrl ? (
@@ -121,7 +122,7 @@ async function FoundInventoryContent({ searchParams }: PageProps) {
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Category:</span>
                       <span className="font-medium text-foreground">
-                        {item.category.replace(/_/g, " ")}
+                        {formatCategoryLabel(item.category)}
                       </span>
                     </div>
                     <div className="flex justify-between">

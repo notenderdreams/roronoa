@@ -2,6 +2,7 @@ import { betterAuth } from "better-auth";
 import { APIError, createAuthMiddleware } from "better-auth/api";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { nextCookies } from "better-auth/next-js";
+import { after } from "next/server";
 import { admin } from "better-auth/plugins";
 import { db } from "@/lib/db";
 import { sendMail } from "@/lib/mail";
@@ -27,8 +28,12 @@ export const auth = betterAuth({
     sendOnSignIn: verifyEmail,
     autoSignInAfterVerification: true,
     sendVerificationEmail: async ({ user, url }) => {
-      sendMail(user.email, "Verify your Roronoa account", `Verify: ${url}`).catch((e) =>
-        console.error("mail failed:", e),
+      // after(): keeps the serverless function alive until the mail is sent, without
+      // making the response wait for it.
+      after(() =>
+        sendMail(user.email, "Verify your Roronoa account", `Verify: ${url}`).catch((e) =>
+          console.error("mail failed:", e),
+        ),
       );
     },
   },

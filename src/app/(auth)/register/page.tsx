@@ -1,9 +1,10 @@
 import { RegisterForm } from "@/components/AuthForms";
+import { ClientOnly } from "@/components/ClientOnly";
 
 export default function Page() {
   return (
-    <main className="flex min-h-screen items-center justify-center p-6">
+    <ClientOnly className="min-h-[34rem]">
       <RegisterForm />
-    </main>
+    </ClientOnly>
   );
 }

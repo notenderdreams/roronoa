@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Logo } from "@/components/Logo";
 import { SignOutButton } from "@/components/AuthForms";
 import { Badge } from "@/components/ui/badge";
 
@@ -27,7 +28,7 @@ export function AdminNav({ user }: AdminNavProps) {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
         <div className="flex items-center gap-6">
           <Link href="/" className="flex items-center gap-2 font-bold text-lg tracking-tight">
-            <span>Roronoa</span>
+            <Logo />
             <Badge variant="secondary" className="text-xs">
               Admin
             </Badge>

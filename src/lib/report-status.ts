@@ -1,3 +1,5 @@
+import { CATEGORY_LABELS } from "@/lib/schemas";
+
 export type ReportType = "FOUND" | "LOST";
 
 export type FoundReportStatus = "PENDING_HANDOVER" | "IN_CUSTODY";
@@ -132,7 +134,8 @@ const AUDIT_ACTION_COPY: Record<string, { title: string; detail: string }> = {
 };
 
 export function formatCategoryLabel(category: string): string {
-  return category.replace(/_/g, " ");
+  // stored categories are plain strings; show unknown ones as they are
+  return (CATEGORY_LABELS as Record<string, string>)[category] ?? category.replace(/_/g, " ");
 }
 
 export function getStatusMeta(status: AnyReportStatus): ReportStatusMeta {

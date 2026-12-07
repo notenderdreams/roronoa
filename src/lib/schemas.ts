@@ -52,6 +52,17 @@ export const ITEM_CATEGORIES = [
 ] as const;
 export type ItemCategory = (typeof ITEM_CATEGORIES)[number];
 
+export const CATEGORY_LABELS: Record<ItemCategory, string> = {
+  ELECTRONICS: "Electronics",
+  CARDS_AND_IDS: "Cards & IDs",
+  KEYS: "Keys",
+  BOOKS_AND_STATIONERY: "Books & Stationery",
+  BAGS_AND_WALLETS: "Bags & Wallets",
+  CLOTHING_AND_ACCESSORIES: "Clothing & Accessories",
+  DOCUMENTS: "Documents",
+  OTHER: "Other",
+};
+
 export const confirmHandoverSchema = z.object({
   reportId: z.string().trim().min(1, "Report ID is required"),
 });
@@ -70,3 +81,19 @@ export const updateReportStatusSchema = z.discriminatedUnion("type", [
   }),
 ]);
 export type UpdateReportStatusInput = z.infer<typeof updateReportStatusSchema>;
+
+/** Browser-submitted fields only. Finder, status and report ID are server-owned. */
+export const foundReportSchema = z.object({
+  name: z.string().trim().min(2, "Name the item").max(120),
+  category: z.enum(ITEM_CATEGORIES, { error: "Choose a category" }),
+  description: z.string().trim().min(10, "Describe the item in a sentence or two").max(1000),
+  location: z.string().trim().min(2, "Say where you found it").max(200),
+  latitude: z.number({ error: "Choose the location on the map" }).min(-90).max(90),
+  longitude: z.number({ error: "Choose the location on the map" }).min(-180).max(180),
+  foundAt: z.iso
+    .datetime({ error: "Enter when you found it" })
+    // 5 minutes of slack for device clocks that run ahead
+    .refine((v) => Date.parse(v) <= Date.now() + 5 * 60_000, "The time cannot be in the future"),
+  imageKey: z.string().max(200).optional(),
+});
+export type FoundReportInput = z.infer<typeof foundReportSchema>;

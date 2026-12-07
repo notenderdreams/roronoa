@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { ArrowRight, CircleAlert, LoaderCircle } from "lucide-react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { authClient } from "@/lib/auth-client";
 import {
@@ -22,8 +23,36 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/PasswordInput";
+
+function FormAlert({ message }: { message?: string }) {
+  if (!message) return null;
+  return (
+    <div
+      role="alert"
+      className="blur-in flex items-start gap-2 rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive"
+    >
+      <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
+      {message}
+    </div>
+  );
+}
+
+function SubmitLabel({ busy, idle, active }: { busy: boolean; idle: string; active: string }) {
+  return busy ? (
+    <>
+      <LoaderCircle className="animate-spin" aria-hidden />
+      {active}
+    </>
+  ) : (
+    <>
+      {idle}
+      <ArrowRight aria-hidden />
+    </>
+  );
+}
 
 export function RegisterForm() {
   const router = useRouter();
@@ -52,16 +81,23 @@ export function RegisterForm() {
 
   return (
     <Card className="w-full max-w-sm">
-      <CardHeader>
-        <CardTitle>Create account</CardTitle>
-        <CardDescription>Use your @{CAMPUS_DOMAIN} email.</CardDescription>
+      <CardHeader className="blur-in">
+        <CardTitle>
+          <h1 className="text-2xl">Create account</h1>
+        </CardTitle>
       </CardHeader>
       <form onSubmit={handleSubmit(onSubmit)}>
         <CardContent>
           <FieldGroup>
             <Field data-invalid={!!e.name}>
               <FieldLabel htmlFor="name">Name</FieldLabel>
-              <Input id="name" aria-invalid={!!e.name} {...register("name")} />
+              <Input
+                id="name"
+                autoComplete="name"
+                placeholder="Your full name"
+                aria-invalid={!!e.name}
+                {...register("name")}
+              />
               <FieldError>{e.name?.message}</FieldError>
             </Field>
             <Field data-invalid={!!e.studentId}>
@@ -69,6 +105,7 @@ export function RegisterForm() {
               <Input
                 id="studentId"
                 inputMode="numeric"
+                placeholder="230041252"
                 aria-invalid={!!e.studentId}
                 {...register("studentId")}
               />
@@ -79,41 +116,43 @@ export function RegisterForm() {
               <Input
                 id="email"
                 type="email"
+                autoComplete="email"
                 placeholder={`you@${CAMPUS_DOMAIN}`}
                 aria-invalid={!!e.email}
                 {...register("email")}
               />
               <FieldError>{e.email?.message}</FieldError>
             </Field>
-            <Field data-invalid={!!e.password}>
-              <FieldLabel htmlFor="password">Password</FieldLabel>
-              <Input
-                id="password"
-                type="password"
-                autoComplete="new-password"
-                aria-invalid={!!e.password}
-                {...register("password")}
-              />
-              <FieldError>{e.password?.message}</FieldError>
-            </Field>
-            <Field data-invalid={!!e.confirmPassword}>
-              <FieldLabel htmlFor="confirmPassword">Confirm password</FieldLabel>
-              <Input
-                id="confirmPassword"
-                type="password"
-                autoComplete="new-password"
-                aria-invalid={!!e.confirmPassword}
-                aria-describedby={e.confirmPassword ? "confirmPassword-error" : undefined}
-                {...register("confirmPassword")}
-              />
-              <FieldError id="confirmPassword-error">{e.confirmPassword?.message}</FieldError>
-            </Field>
-            <FieldError>{error}</FieldError>
+            <div className="grid grid-cols-2 items-start gap-3">
+              <Field data-invalid={!!e.password}>
+                <FieldLabel htmlFor="password">Password</FieldLabel>
+                <PasswordInput
+                  id="password"
+                  autoComplete="new-password"
+                  aria-invalid={!!e.password}
+                  {...register("password")}
+                />
+                <FieldDescription>At least 8 characters.</FieldDescription>
+                <FieldError>{e.password?.message}</FieldError>
+              </Field>
+              <Field data-invalid={!!e.confirmPassword}>
+                <FieldLabel htmlFor="confirmPassword">Confirm password</FieldLabel>
+                <PasswordInput
+                  id="confirmPassword"
+                  autoComplete="new-password"
+                  aria-invalid={!!e.confirmPassword}
+                  aria-describedby={e.confirmPassword ? "confirmPassword-error" : undefined}
+                  {...register("confirmPassword")}
+                />
+                <FieldError id="confirmPassword-error">{e.confirmPassword?.message}</FieldError>
+              </Field>
+            </div>
+            <FormAlert message={error} />
           </FieldGroup>
         </CardContent>
-        <CardFooter className="mt-4 flex-col gap-3">
+        <CardFooter className="blur-in mt-4 flex-col gap-3 [--delay:150ms]">
           <Button className="w-full" disabled={formState.isSubmitting}>
-            {formState.isSubmitting ? "Creating…" : "Register"}
+            <SubmitLabel busy={formState.isSubmitting} idle="Create account" active="Creating…" />
           </Button>
           <p className="text-sm text-muted-foreground">
             Have an account?{" "}
@@ -157,9 +196,11 @@ export function LoginForm() {
 
   return (
     <Card className="w-full max-w-sm">
-      <CardHeader>
-        <CardTitle>Log in</CardTitle>
-        <CardDescription>Welcome back to Roronoa.</CardDescription>
+      <CardHeader className="blur-in">
+        <CardTitle>
+          <h1 className="text-2xl">Welcome back</h1>
+        </CardTitle>
+        <CardDescription>Log in to report items and follow their status.</CardDescription>
       </CardHeader>
       <form onSubmit={handleSubmit(onSubmit)}>
         <CardContent>
@@ -168,6 +209,7 @@ export function LoginForm() {
               <FieldLabel htmlFor="identifier">Email, username or student ID</FieldLabel>
               <Input
                 id="identifier"
+                placeholder={`you@${CAMPUS_DOMAIN} or student ID`}
                 autoComplete="username"
                 autoCapitalize="none"
                 aria-invalid={!!e.identifier}
@@ -177,20 +219,20 @@ export function LoginForm() {
             </Field>
             <Field data-invalid={!!e.password}>
               <FieldLabel htmlFor="password">Password</FieldLabel>
-              <Input
+              <PasswordInput
                 id="password"
-                type="password"
+                autoComplete="current-password"
                 aria-invalid={!!e.password}
                 {...register("password")}
               />
               <FieldError>{e.password?.message}</FieldError>
             </Field>
-            <FieldError>{error}</FieldError>
+            <FormAlert message={error} />
           </FieldGroup>
         </CardContent>
-        <CardFooter className="mt-4 flex-col gap-3">
+        <CardFooter className="blur-in mt-4 flex-col gap-3 [--delay:150ms]">
           <Button className="w-full" disabled={formState.isSubmitting}>
-            {formState.isSubmitting ? "Logging in…" : "Log in"}
+            <SubmitLabel busy={formState.isSubmitting} idle="Log in" active="Logging in…" />
           </Button>
           <p className="text-sm text-muted-foreground">
             New here?{" "}

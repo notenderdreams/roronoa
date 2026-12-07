@@ -2,7 +2,7 @@
 
 Campus lost & found system. Finders submit found items, admins confirm physical handover, owners submit lost reports, admins match and verify.
 
-> Status: auth, US-02 (confirm physical handover + admin found inventory feed), and US-22 (view report status + updates feed at `/my-reports`, plus manual admin status updates at `/admin/reports`) are built. US-01 (submit found reports), US-03 (submit lost reports), matching and the rest are **(planned)**.
+> Status: auth, US-01 (submit found reports at `/found/new`: form with map picker and optional photo), US-02 (confirm physical handover + admin found inventory feed), and US-22 (view report status + updates feed at `/my-reports`, plus forward-only manual admin status updates at `/admin/reports`) are built. US-03 (submit lost reports), matching and the rest are **(planned)**.
 
 ## 1. Rules
 
@@ -50,6 +50,7 @@ After changing `prisma/schema.prisma`: `bun run db:migrate` (creates + applies a
 | `bun run dev` | dev server |
 | `bun run build` / `start` | production build / serve |
 | `bun run lint` | ESLint |
+| `bun run test` | integration tests (needs `bun run db:up`) |
 | `bun run db:up` | `docker compose up -d` |
 | `bun run db:down` | `docker compose down` |
 | `bun run s3:init` | creates the bucket from `S3_BUCKET` (safe to re-run) |
@@ -87,6 +88,10 @@ See `.env.example`.
 
 Local and production differ **only by these values**. No code changes between environments.
 
+### Tests
+
+`bun run test` runs `tests/` with Bun's test runner against the real Postgres and S3 from Docker, in a separate `roronoa_test` database (override with `TEST_DATABASE_URL`; the name must end in `_test`, because tables are wiped) and a `roronoa-test` bucket. `tests/setup.ts` fakes only the Next.js request context (`next/headers`, `next/cache`); auth, actions, queries and uploads are real. Browser UI is not covered. CI runs the same command.
+
 ## 5. Tech stack
 
 | Layer | Choice |
@@ -95,12 +100,13 @@ Local and production differ **only by these values**. No code changes between en
 | Runtime / tooling | Bun |
 | Styling / UI | Tailwind CSS 4, shadcn/ui **(planned)** |
 | Forms | react-hook-form + Zod resolver |
+| Maps | Leaflet + react-leaflet with OpenStreetMap tiles (no API key). Look: paper/ink theme in `globals.css`, Newsreader headings, Instrument Sans body. Intro animation: `.blur-in` / `.stagger` in `globals.css` |
 | Validation | Zod (shared schemas in `src/lib/schemas.ts`) |
 | ORM / DB | Prisma 7 + PostgreSQL via `@prisma/adapter-pg`. Client is generated into `src/generated/prisma` (gitignored; run `prisma generate`). |
 | Auth | Better Auth (email + password, admin plugin, Prisma adapter) |
-| File storage | S3 API via `@aws-sdk/client-s3` + presigner. RustFS locally, Cloudflare R2 in production |
+| File storage | S3 API via `@aws-sdk/client-s3` (+ presigner for view URLs). RustFS locally, Cloudflare R2 in production |
 | Hosting | Vercel (app), Neon or Supabase (Postgres), Cloudflare R2 (images) |
-| CI | GitHub Actions **(planned)** |
+| CI | GitHub Actions (`.github/workflows/ci.yml`) |
 
 ## 6. Project structure
 
@@ -114,16 +120,21 @@ roronoa/
 ├── public/
 ├── src/
 │   ├── app/                    # routes (App Router)
-│   │   ├── (auth)/             # login, register
+│   │   ├── (auth)/             # login, register, verify-email (shared two-column layout)
 │   │   ├── (user)/             # any logged-in user: found/, lost/, my-reports/
+<<<<<<< HEAD
 │   │   ├── admin/              # admin only: handovers/, inventory/, reports/
 │   │   ├── verify-email/       # "check your inbox" page
+=======
+│   │   ├── admin/              # admin only: handovers/, inventory/, lost-reports/
+>>>>>>> origin/master
 │   │   └── api/
 │   │       ├── auth/[...all]/        # Better Auth handler
-│   │       └── uploads/presign/      # presigned S3 upload URL
+│   │       └── uploads/found-image/  # found-item photo upload
 │   ├── actions/                # server actions = all mutations
 │   ├── queries/                # read helpers used by server components
 │   ├── components/             # ui/ (shadcn) + feature components
+│   ├── assets/                 # static images (campus-map.jpg: auth panel art, logo.svg: wordmark)
 │   ├── lib/                    # db, auth, guards, storage, report-id, audit, schemas
 │   └── proxy.ts                # redirects users without a session cookie (Next 16 name for middleware)
 ├── prisma.config.ts            # Prisma 7 config (datasource URL, seed command)
@@ -153,7 +164,7 @@ Single Next.js app, no separate API server and no tRPC.
 | User changes data (submit, confirm) | **Server action** called from a form or button |
 | Browser needs a URL mid-interaction, or an external system calls in | **Route handler** under `src/app/api` |
 
-Route handlers are limited to: Better Auth, and the upload presign endpoint **(planned)**.
+Route handlers are limited to: Better Auth, and the photo upload endpoint.
 
 ### Server action order (follow every time)
 
@@ -170,7 +181,7 @@ Roles (string on `User.role`): `user` (default), `admin`, later `authority`.
 | Model | Key fields |
 |---|---|
 | `User` | name, email, studentId (unique), emailVerified, role. Passwords live on `Account`. (built) |
-| `FoundReport` | reportId, name, category, description, location, foundAt, imageKey, status, finderId, handedOverAt, confirmedById |
+| `FoundReport` | reportId, name, category, description, location, latitude, longitude, foundAt, imageKey, status, finderId, handedOverAt, confirmedById |
 | `LostReport` | reportId, name, category, description, location, lostAt, imageKey, status, ownerId |
 | `AuditEvent` | actorId, action, entityId, createdAt |
 
@@ -180,15 +191,16 @@ Roles (string on `User.role`): `user` (default), `admin`, later `authority`.
 Rules:
 - Only `IN_CUSTODY` items appear in the admin found-item feed, and later in matching.
 - Handover sets `status`, `handedOverAt` and `confirmedById` in one update.
-- Report IDs look like `LF-2026-000123`, generated from a Postgres sequence. The primary key stays a UUID.
+- Report IDs look like `LF-2026-000123`, generated from a Postgres sequence (`found_report_seq`, created by a migration). The primary key stays a UUID.
 - Images are stored as an object key string on the report, not a separate table (for now).
 
 ## 9. File uploads
 
-1. Browser calls `POST /api/uploads/presign` (login required, content type allow-listed to jpeg/png/webp).
-2. Server returns a 60-second signed `PUT` URL and an object key.
-3. Browser uploads **directly** to the bucket.
-4. The key is submitted with the form and saved on the report.
+1. Browser posts the file as `image` to `POST /api/uploads/found-image` (login required, 4 MB max because Vercel caps bodies at 4.5 MB).
+2. Server checks the file's first bytes (JPEG, PNG or WebP only), stores it under `found/<userId>/<uuid>` and returns `imageKey`.
+3. The key is submitted with the form. `createFoundReport` accepts it only if it is under the caller's prefix and the object exists.
+
+We proxy the upload instead of presigning a `PUT`: the server can enforce size and real file type, and the bucket needs no CORS rule.
 
 **Privacy:** photos may show ID cards or phones. Buckets are private. Never use public URLs. Show images through short-lived signed `GET` URLs created on the server, only for the finder and admins.
 
@@ -218,7 +230,7 @@ Better Auth, configured in `src/lib/auth.ts`.
 Proves the person owns the `@iut-dhaka.edu` inbox. A domain check alone proves nothing, since anyone can type any address.
 
 1. User submits the register form. The server creates the user with `emailVerified = false` and **no session**.
-2. Better Auth calls `sendVerificationEmail` (`src/lib/auth.ts`), which calls `sendMail` (`src/lib/mail.ts`). That POSTs to Brevo's API and Brevo delivers a link like `{BETTER_AUTH_URL}/api/auth/verify-email?token=...`. The token is a signed, time-limited token (valid 1 hour).
+2. Better Auth calls `sendVerificationEmail` (`src/lib/auth.ts`), which calls `sendMail` (`src/lib/mail.ts`). The send runs inside Next's `after()`, so a serverless function stays alive until the mail is sent without delaying the response. That POSTs to Brevo's API and Brevo delivers a link like `{BETTER_AUTH_URL}/api/auth/verify-email?token=...`. The token is a signed, time-limited token (valid 1 hour).
 3. The browser lands on `/verify-email` ("Check your inbox").
 4. User clicks the link, so `GET /api/auth/verify-email` runs. If the token is valid and unexpired, the server sets `emailVerified = true` and (`autoSignInAfterVerification`) creates a session cookie, then redirects to the app.
 5. From then on, `/login` works normally.
@@ -243,7 +255,7 @@ Debugging: send failures are logged as `mail failed: Brevo <status>: ...` in the
 Possible later change: replace the link with a 6-digit code (Better Auth `emailOTP` plugin). It avoids links opening in the wrong browser or device, but it needs a code-entry page and attempt limits. Not needed for Sprint 1.
 
 **Protection layers**
-1. `src/proxy.ts`: redirects requests with no session cookie to `/login` for `/found`, `/lost`, `/my-reports`, `/admin`. Cookie presence only, so it is not a security check.
+1. `src/proxy.ts`: redirects requests with no session cookie to `/login` for `/` (signed-out visitors land on the login page), `/found`, `/lost`, `/my-reports`, `/admin`. Cookie presence only, so it is not a security check.
 2. `requireUser()` / `requireAdmin()` in `src/lib/guards.ts`: validate the session server-side and redirect. Call one at the top of every protected page and **every server action and query**. This is the layer that counts.
 
 Reading the session (`getSession()`) uses `headers()`, so with Cache Components enabled any component that calls it must sit inside `<Suspense>` (see `src/app/page.tsx`) or the build fails.
@@ -285,7 +297,7 @@ CCTV analysis (object detection and tracking) is the one part likely to need a s
 
 ## 14. Deploying (planned)
 
-1. Create a Neon or Supabase Postgres, a Cloudflare R2 bucket (private) with a CORS rule allowing `PUT` from the app domain, and an R2 API token.
+1. Create a Neon or Supabase Postgres, a Cloudflare R2 bucket (private), and an R2 API token.
 2. Import the repo into Vercel and set the env vars from section 4 with production values (`S3_FORCE_PATH_STYLE=false`, `S3_REGION=auto`).
 3. Run `bunx prisma migrate deploy` against the production DB.
-4. Do one real upload against R2 before demo day to check CORS and signing.
+4. Do one real upload against R2 before demo day to check credentials and signed view URLs.

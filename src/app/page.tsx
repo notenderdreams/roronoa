@@ -2,8 +2,9 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Logo } from "@/components/Logo";
 import { SignOutButton } from "@/components/AuthForms";
-import { getSession } from "@/lib/guards";
+import { requireUser } from "@/lib/guards";
 import { db } from "@/lib/db";
 
 async function AdminStats() {
@@ -38,35 +39,17 @@ async function AdminStats() {
 }
 
 async function Who() {
-  const session = await getSession();
+  const user = await requireUser();
 
-  if (!session) {
-    return (
-      <div className="flex flex-col items-center gap-4">
-        <p className="text-muted-foreground text-sm">
-          Please log in or create an account with your campus email to get started.
-        </p>
-        <div className="flex gap-3">
-          <Button asChild>
-            <Link href="/login">Log in</Link>
-          </Button>
-          <Button asChild variant="outline">
-            <Link href="/register">Register</Link>
-          </Button>
-        </div>
-      </div>
-    );
-  }
-
-  const isAdmin = session.user.role === "admin";
+  const isAdmin = user.role === "admin";
 
   return (
     <div className="flex flex-col items-center gap-6">
       <div className="flex items-center gap-2">
         <p className="text-sm">
-          Signed in as <strong>{session.user.name}</strong> ({session.user.email})
+          Signed in as <strong>{user.name}</strong> ({user.email})
         </p>
-        <Badge variant={isAdmin ? "default" : "secondary"}>{session.user.role || "user"}</Badge>
+        <Badge variant={isAdmin ? "default" : "secondary"}>{user.role || "user"}</Badge>
       </div>
 
       {isAdmin && (
@@ -77,6 +60,9 @@ async function Who() {
 
       <div className="flex flex-wrap items-center justify-center gap-3">
         <Button asChild>
+          <Link href="/found/new">Report found item</Link>
+        </Button>
+        <Button asChild variant="outline">
           <Link href="/my-reports">My Reports</Link>
         </Button>
 
@@ -100,17 +86,31 @@ async function Who() {
   );
 }
 
+const steps = [
+  "Report what you found and mark the spot on the campus map.",
+  "Hand the item to an administrator and quote your report number.",
+  "Follow its status until it is back with its owner.",
+];
+
 export default function Home() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-6 p-6">
-      <div className="text-center">
-        <h1 className="text-4xl font-extrabold tracking-tight">Roronoa</h1>
-        <p className="mt-2 text-muted-foreground text-sm">
-          Campus Lost &amp; Found Management System
-        </p>
+    <main className="mx-auto grid w-full max-w-5xl flex-1 content-center gap-12 px-5 py-12 sm:px-8 lg:grid-cols-2 lg:gap-20">
+      <div className="stagger">
+        <Logo className="h-14" />
+        <h1 className="mt-3 text-4xl leading-[1.1] tracking-tight sm:text-5xl">
+          Campus lost &amp; found
+        </h1>
+        <ol className="mt-8 space-y-4 text-sm leading-relaxed text-muted-foreground">
+          {steps.map((step, i) => (
+            <li key={step} className="grid grid-cols-[1.5rem_1fr]">
+              <span className="font-mono tabular-nums text-foreground">{i + 1}</span>
+              <span>{step}</span>
+            </li>
+          ))}
+        </ol>
       </div>
 
-      <div className="w-full max-w-md rounded-xl border bg-card p-6 shadow-xs">
+      <div className="blur-in self-center rounded-xl border bg-card p-6 [--delay:240ms]">
         <Suspense fallback={<p className="text-center text-sm">Loading session…</p>}>
           <Who />
         </Suspense>

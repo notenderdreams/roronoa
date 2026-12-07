@@ -32,8 +32,7 @@ if (adminUser) {
   console.log(`admin created: ${email}`);
 }
 
-// Ensure sequences exist
-await db.$executeRawUnsafe(`CREATE SEQUENCE IF NOT EXISTS found_report_seq START WITH 10;`);
+// Ensure sequence exists
 await db.$executeRawUnsafe(`CREATE SEQUENCE IF NOT EXISTS lost_report_seq START WITH 10;`);
 
 // Create a sample finder user

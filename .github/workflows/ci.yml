@@ -22,4 +22,6 @@ jobs:
       - run: bun run lint
       - run: bun run typecheck
       - run: bun run build
-      # add `bun test` here once tests exist
+      # integration tests use the local compose services (Postgres + S3)
+      - run: docker compose up -d --wait
+      - run: bun run test
