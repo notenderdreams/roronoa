@@ -19,6 +19,7 @@ export function AdminNav({ user }: AdminNavProps) {
   const links = [
     { href: "/admin/handovers", label: "Pending Handovers" },
     { href: "/admin/inventory", label: "Found Inventory" },
+    { href: "/admin/reports", label: "Manage Reports" },
   ];
 
   return (

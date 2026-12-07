@@ -76,20 +76,23 @@ async function Who() {
       )}
 
       <div className="flex flex-wrap items-center justify-center gap-3">
+        <Button asChild>
+          <Link href="/my-reports">My Reports</Link>
+        </Button>
+
         {isAdmin ? (
           <>
-            <Button asChild>
+            <Button asChild variant="outline">
               <Link href="/admin/handovers">Pending Handovers</Link>
             </Button>
             <Button asChild variant="outline">
               <Link href="/admin/inventory">Found Inventory Feed</Link>
             </Button>
+            <Button asChild variant="outline">
+              <Link href="/admin/reports">Manage Reports</Link>
+            </Button>
           </>
-        ) : (
-          <p className="text-center text-xs text-muted-foreground">
-            Student account active. Administrative custody features require an admin account.
-          </p>
-        )}
+        ) : null}
 
         <SignOutButton />
       </div>

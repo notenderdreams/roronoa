@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   // Bun runtime can't resolve Turbopack's hashed external names (e.g. "pg-587764…"),
-  // so bundle the DB packages instead of externalizing them.
+  // so bundle the DB and S3 packages instead of externalizing them.
   transpilePackages: [
     "@prisma/client",
     "@prisma/adapter-pg",

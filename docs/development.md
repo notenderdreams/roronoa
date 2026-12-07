@@ -2,7 +2,7 @@
 
 Campus lost & found system. Finders submit found items, admins confirm physical handover, owners submit lost reports, admins match and verify.
 
-> Status: auth and US-02 (confirm physical handover + admin found inventory feed) are built. US-01 (found reports), US-03 (lost reports), matching and the rest are **(planned)**.
+> Status: auth, US-02 (confirm physical handover + admin found inventory feed), and US-22 (view report status + updates feed at `/my-reports`, plus manual admin status updates at `/admin/reports`) are built. US-01 (submit found reports), US-03 (submit lost reports), matching and the rest are **(planned)**.
 
 ## 1. Rules
 
@@ -116,7 +116,7 @@ roronoa/
 │   ├── app/                    # routes (App Router)
 │   │   ├── (auth)/             # login, register
 │   │   ├── (user)/             # any logged-in user: found/, lost/, my-reports/
-│   │   ├── admin/              # admin only: handovers/, inventory/, lost-reports/
+│   │   ├── admin/              # admin only: handovers/, inventory/, reports/
 │   │   ├── verify-email/       # "check your inbox" page
 │   │   └── api/
 │   │       ├── auth/[...all]/        # Better Auth handler
@@ -174,7 +174,8 @@ Roles (string on `User.role`): `user` (default), `admin`, later `authority`.
 | `LostReport` | reportId, name, category, description, location, lostAt, imageKey, status, ownerId |
 | `AuditEvent` | actorId, action, entityId, createdAt |
 
-`FoundReport.status`: `PENDING_HANDOVER` -> `IN_CUSTODY` -> (later) `RETURNED`.
+`FoundReport.status`: `PENDING_HANDOVER` -> `IN_CUSTODY` -> (later) `RETURNED` (US-22 displays `PENDING_HANDOVER` and `IN_CUSTODY`).
+`LostReport.status`: `OPEN` -> `MATCH_FOUND` -> `RESOLVED`.
 
 Rules:
 - Only `IN_CUSTODY` items appear in the admin found-item feed, and later in matching.
@@ -276,7 +277,7 @@ CCTV analysis (object detection and tracking) is the one part likely to need a s
 
 ## 13b. Gotchas
 
-- Next runs on the Bun runtime (`bun --bun next`). Turbopack renames externals with hashes that Bun can't resolve, so `next.config.ts` bundles `@prisma/client`, `@prisma/adapter-pg` and `pg` via `transpilePackages`. Don't remove it.
+- Next runs on the Bun runtime (`bun --bun next`). Turbopack renames externals with hashes that Bun can't resolve, so `next.config.ts` bundles `@prisma/client`, `@prisma/adapter-pg`, `pg`, `@aws-sdk/client-s3`, `@aws-sdk/s3-request-presigner` and `@aws-sdk/lib-storage` via `transpilePackages`. Don't remove them.
 - Prisma 7 does not read `.env` itself; `prisma.config.ts` imports `dotenv/config`.
 - Only one `next dev` per project directory. A second one exits with "Another next dev server is already running".
 - Verification links are built from `BETTER_AUTH_URL`; set it to the real public URL when deploying or links will point at `localhost`.
