@@ -1,0 +1,309 @@
+
+Rafatul Islam <islamrafatul004@gmail.com>
+2:03 PM (0 minutes ago)
+to me
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Roronoa — Home mock</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #24211c;
+        --ink-soft: #5f5a51;
+        --muted: #827c71;
+        --orange: #f97316;
+        --orange-deep: #b64008;
+        --line: rgba(255, 255, 255, 0.88);
+      }
+
+      * { box-sizing: border-box; }
+      html, body { margin: 0; min-height: 100%; }
+      body {
+        min-height: 100vh;
+        color: var(--ink);
+        font-family: "Nunito", ui-rounded, system-ui, sans-serif;
+        background:
+          radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.95), transparent 32%),
+          radial-gradient(circle at 88% 8%, rgba(249, 115, 22, 0.18), transparent 27%),
+          radial-gradient(circle at 74% 88%, rgba(188, 182, 172, 0.4), transparent 36%),
+          linear-gradient(135deg, #f8f6f1 0%, #e9e6df 54%, #f2efe9 100%);
+        background-attachment: fixed;
+        overflow-x: hidden;
+      }
+
+      .map {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        background: url("../src/assets/campus-map.jpg") center / cover no-repeat;
+        filter: grayscale(1) brightness(1.1) contrast(0.92);
+        opacity: 0.16;
+        mix-blend-mode: multiply;
+        pointer-events: none;
+      }
+
+      .orb {
+        position: fixed;
+        border-radius: 999px;
+        filter: blur(100px);
+        pointer-events: none;
+        z-index: 0;
+      }
+      .orb-white { width: 380px; height: 380px; left: -120px; top: 160px; background: rgba(255, 255, 255, 0.72); }
+      .orb-orange { width: 420px; height: 420px; right: -140px; top: 28%; background: rgba(249, 115, 22, 0.13); }
+      .orb-silver { width: 420px; height: 420px; left: 42%; bottom: -250px; background: rgba(255, 255, 255, 0.55); }
+
+      .frame {
+        position: relative;
+        z-index: 1;
+        width: min(1440px, 100%);
+        min-height: 100vh;
+        margin: 0 auto;
+        padding: 36px 56px 42px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      .brand { width: 170px; height: auto; display: block; }
+      .campus-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 10px 16px;
+        border: 1px solid rgba(255, 255, 255, 0.76);
+        border-radius: 999px;
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.66), rgba(255, 255, 255, 0.3));
+        box-shadow: 0 12px 28px -20px rgba(42, 37, 30, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(18px);
+        font-family: "Fredoka", sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        color: #4b463e;
+      }
+      .pulse {
+        width: 8px; height: 8px; border-radius: 999px; background: var(--orange);
+        box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.12);
+      }
+      .pin { width: 15px; height: 15px; color: var(--orange); }
+
+      .layout {
+        flex: 1;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 500px;
+        align-items: center;
+        gap: 92px;
+        padding: 24px 0;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 14px;
+        border: 1px solid rgba(255, 255, 255, 0.76);
+        border-radius: 999px;
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.3));
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 8px 20px -16px rgba(46, 41, 34, 0.6);
+        backdrop-filter: blur(16px);
+        font-family: "Fredoka", sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #6b655b;
+      }
+      .eyebrow svg { width: 14px; height: 14px; color: var(--orange); }
+
+      h1 {
+        margin: 20px 0 0;
+        font-family: "Fredoka", sans-serif;
+        font-size: clamp(64px, 6.2vw, 96px);
+        font-weight: 700;
+        line-height: 0.9;
+        letter-spacing: -0.045em;
+        color: var(--ink);
+      }
+
+      .lede {
+        max-width: 540px;
+        margin: 21px 0 0;
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 1.55;
+        color: var(--ink-soft);
+      }
+
+      .steps { display: grid; gap: 11px; margin-top: 30px; max-width: 610px; }
+      .step {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 10px 18px 10px 11px;
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        border-radius: 22px;
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.56), rgba(255, 255, 255, 0.24));
+        box-shadow: 0 18px 40px -32px rgba(46, 41, 34, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(20px);
+      }
+      .step-icon {
+        display: grid;
+        place-items: center;
+        flex: 0 0 auto;
+        width: 44px;
+        height: 44px;
+        border-radius: 15px;
+        color: #6d675d;
+        background: linear-gradient(150deg, #fbfaf7, #dfdbd3);
+        border: 1px solid rgba(255, 255, 255, 0.92);
+        box-shadow: inset 0 -3px 0 rgba(90, 83, 73, 0.09);
+      }
+      .step:first-child .step-icon {
+        color: var(--orange);
+        background: linear-gradient(150deg, #fff8f1, #ffe1c7);
+      }
+      .step-icon svg { width: 20px; height: 20px; }
+      .step-title {
+        margin: 0;
+        font-family: "Fredoka", sans-serif;
+        font-size: 16px;
+        font-weight: 600;
+        color: #3d3831;
+      }
+      .step-title span {
+        margin-right: 7px;
+        font-family: ui-monospace, monospace;
+        font-size: 10px;
+        font-weight: 500;
+        color: #9a9388;
+      }
+      .step-body { margin: 2px 0 0; font-size: 13px; font-weight: 600; color: #777065; }
+
+      .card {
+        position: relative;
+        overflow: hidden;
+        padding: 26px;
+        border: 1px solid rgba(255, 255, 255, 0.88);
+        border-radius: 32px;
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.38));
+        box-shadow:
+          0 38px 90px -42px rgba(42, 37, 30, 0.55),
+          0 0 0 1px rgba(74, 68, 59, 0.04),
+          inset 0 1px 0 rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(34px) saturate(125%);
+      }
+      .card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        padding: 1px;
+        background: linear-gradient(150deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.2) 38%, rgba(174, 168, 158, 0.18) 72%, rgba(255, 255, 255, 0.8));
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+      }
+      .card-glow {
+        position: absolute;
+        width: 230px; height: 230px; right: -100px; top: -130px;
+        border-radius: 999px; background: rgba(249, 115, 22, 0.16); filter: blur(38px);
+      }
+
+      .profile { position: relative; display: flex; align-items: center; gap: 13px; }
+      .avatar {
+        display: grid; place-items: center; flex: 0 0 auto;
+        width: 58px; height: 58px; border-radius: 19px;
+        color: #fff; font-family: "Fredoka", sans-serif; font-size: 25px; font-weight: 600;
+        background: linear-gradient(150deg, #4d4942, #24211c);
+        border: 1px solid rgba(255, 255, 255, 0.55);
+        box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.25), 0 14px 28px -16px rgba(36, 33, 28, 0.9);
+      }
+      .profile-copy { min-width: 0; flex: 1; }
+      .name-row { display: flex; align-items: center; gap: 9px; }
+      .name { margin: 0; font-family: "Fredoka", sans-serif; font-size: 23px; font-weight: 600; }
+      .role {
+        padding: 4px 9px; border: 1px solid rgba(249, 115, 22, 0.28); border-radius: 999px;
+        background: linear-gradient(145deg, rgba(255, 247, 239, 0.92), rgba(255, 226, 203, 0.68));
+        font-family: "Fredoka", sans-serif; font-size: 9px; font-weight: 600;
+        letter-spacing: 0.13em; text-transform: uppercase; color: #a34510;
+      }
+      .email { margin: 3px 0 0; font-size: 12px; font-weight: 700; color: #797267; }
+
+      .divider { display: flex; align-items: center; gap: 12px; margin: 20px 0 18px; color: var(--orange); }
+      .divider span { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(70, 64, 55, 0.15), transparent); }
+      .divider svg { width: 15px; height: 15px; }
+
+      .pulse-title-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 9px; }
+      .pulse-title { margin: 0; font-family: "Fredoka", sans-serif; font-size: 14px; font-weight: 600; color: #4c463e; }
+      .all-link { display: inline-flex; align-items: center; gap: 4px; font-family: "Fredoka", sans-serif; font-size: 11px; font-weight: 600; color: #b35a1c; text-decoration: none; }
+
+      .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .stat {
+        display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+        padding: 11px; border: 1px solid rgba(255, 255, 255, 0.9); border-radius: 18px;
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.76), rgba(255, 255, 255, 0.4));
+        box-shadow: 0 12px 26px -24px rgba(42, 37, 30, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      }
+      .stat-icon {
+        display: grid; place-items: center; width: 30px; height: 30px; border-radius: 10px;
+        color: #6e675c; background: linear-gradient(150deg, #fbfaf7, #e0dcd4);
+        border: 1px solid rgba(255, 255, 255, 0.9);
+      }
+      .stat:first-child .stat-icon { color: var(--orange); background: linear-gradient(150deg, #fff8f0, #ffe0c4); }
+      .stat-value { font-family: "Fredoka", sans-serif; font-size: 28px; font-weight: 600; line-height: 0.9; }
+      .stat-label { font-size: 9px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #8a8377; }
+
+      .actions { display: grid; gap: 10px; margin-top: 18px; }
+      .cta {
+        display: flex; align-items: center; justify-content: center; gap: 9px;
+        height: 56px; padding: 0 20px; border: 1px solid #d35a0b; border-bottom: 5px solid #a83c02;
+        border-radius: 18px; background: linear-gradient(180deg, #fb923c 0%, #f97316 100%);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.52), 0 18px 30px -18px rgba(249, 115, 22, 0.8);
+        font-family: "Fredoka", sans-serif; font-size: 15px; font-weight: 600;
+        letter-spacing: 0.04em; text-transform: uppercase; color: #2b1a0c; text-decoration: none;
+      }
+      .cta .arrow { margin-left: auto; opacity: 0.55; }
+      .two-up { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .quiet {
+        display: flex; align-items: center; justify-content: center; gap: 8px;
+        height: 46px; padding: 0 14px; border: 1px solid rgba(255, 255, 255, 0.9);
+        border-bottom: 4px solid rgba(83, 76, 66, 0.16); border-radius: 16px;
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.38));
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.94), 0 12px 24px -22px rgba(42, 37, 30, 0.6);
+        font-family: "Fredoka", sans-serif; font-size: 13px; font-weight: 500;
+        color: #5d574e; text-decoration: none;
+      }
+      .admin-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+      .admin-tile {
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+        height: 68px; border: 1px solid rgba(255, 255, 255, 0.9);
+        border-bottom: 4px solid rgba(83, 76, 66, 0.14); border-radius: 16px;
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.66), rgba(255, 255, 255, 0.32));
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 12px 24px -22px rgba(42, 37, 30, 0.6);
+        font-family: "Fredoka", sans-serif; font-size: 10px; font-weight: 500;
+        color: #5c564d; text-decoration: none;
+      }
+      .admin-icon {
+        display: grid; place-items: center; width: 27px; height: 27px; border-radius: 9px;
+        color: #6d675d; background: linear-gradient(150deg, #fbfaf7, #dfdbd3);
+        border: 1px solid rgba(255, 255, 255, 0.9);
+      }
+      .admin-tile:first-child .admin-icon { color: var(--orange); background: linear-gradient(150deg, #fff9f2, #ffe2c8); }
+      .trust { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 3px; font-size: 10px; font-weight: 700; color: #857e72; }
+      .trust svg { width: 13px; height: 13px; color: #a45a26; }
+

@@ -1,0 +1,540 @@
+None selected
+
+Skip to content
+Using Gmail with screen readers
+Enable desktop notifications for Gmail.
+   OK  No thanks
+1 of 92
+(no subject)
+Inbox
+Summarize this email
+
+Rafatul Islam <islamrafatul004@gmail.com>
+2:01 PM (0 minutes ago)
+to me
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Roronoa — Admin pending handovers mock</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #24211c;
+        --ink-soft: #5f5a51;
+        --muted: #797267;
+        --orange: #f97316;
+        --orange-deep: #b64008;
+      }
+
+      * { box-sizing: border-box; }
+      html, body { margin: 0; min-height: 100%; }
+      body {
+        min-height: 100vh;
+        color: #3d3831;
+        font-family: "Nunito", ui-rounded, system-ui, sans-serif;
+        background:
+          radial-gradient(circle at 8% 20%, rgba(255, 255, 255, 0.9), transparent 26%),
+          radial-gradient(circle at 96% 62%, rgba(249, 115, 22, 0.08), transparent 28%),
+          #f1eee8;
+        overflow-x: hidden;
+      }
+
+      .orb {
+        position: fixed;
+        border-radius: 999px;
+        filter: blur(100px);
+        pointer-events: none;
+        z-index: 0;
+      }
+      .orb-white { width: 380px; height: 380px; left: -150px; top: 100px; background: rgba(255, 255, 255, 0.7); }
+      .orb-orange { width: 420px; height: 420px; right: -180px; top: 34%; background: rgba(249, 115, 22, 0.1); }
+
+      .glass {
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.38));
+        box-shadow:
+          0 30px 70px -38px rgba(42, 37, 30, 0.48),
+          0 0 0 1px rgba(74, 68, 59, 0.04),
+          inset 0 1px 0 rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(24px) saturate(1.2);
+        -webkit-backdrop-filter: blur(24px) saturate(1.2);
+      }
+      .glass-soft {
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.38));
+        box-shadow:
+          0 16px 38px -28px rgba(42, 37, 30, 0.38),
+          0 0 0 1px rgba(74, 68, 59, 0.04),
+          inset 0 1px 0 rgba(255, 255, 255, 0.96);
+      }
+      .glass-field {
+        border: 1px solid rgba(255, 255, 255, 0.95);
+        background: rgba(255, 255, 255, 0.68);
+        box-shadow:
+          inset 0 1px 0 #fff,
+          0 0 0 1px rgba(74, 68, 59, 0.06),
+          0 10px 24px -22px rgba(42, 37, 30, 0.42);
+        backdrop-filter: blur(12px);
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.65);
+        background: rgba(255, 255, 255, 0.56);
+        box-shadow: 0 10px 30px -24px rgba(42, 37, 30, 0.5);
+        backdrop-filter: blur(24px);
+      }
+      .nav-inner {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 12px 56px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px 20px;
+      }
+      .brand { width: 146px; height: auto; display: block; }
+      .role {
+        padding: 4px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        background: rgba(255, 255, 255, 0.5);
+        font-family: "Fredoka", sans-serif;
+        font-size: 11px;
+        font-weight: 500;
+        color: #5d574e;
+      }
+      .links { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+      .nav-link {
+        padding: 9px 17px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.62);
+        background: rgba(255, 255, 255, 0.26);
+        font-family: "Fredoka", sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        color: #5d574e;
+        text-decoration: none;
+      }
+      .nav-link.active {
+        border-color: #d35a0b;
+        border-bottom: 3px solid #a83c02;
+        background: linear-gradient(180deg, #fb923c, #f97316);
+        color: #2b1a0c;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.5),
+          0 10px 18px -14px rgba(249, 115, 22, 0.8);
+      }
+      .nav-right { margin-left: auto; display: flex; align-items: center; gap: 14px; }
+      .nav-user { font-size: 12px; font-weight: 700; color: #797267; }
+      .signout {
+        height: 36px;
+        display: inline-flex;
+        align-items: center;
+        padding: 0 14px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        border-bottom: 3px solid rgba(83, 76, 66, 0.14);
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0.4));
+        font-family: "Fredoka", sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        color: #4c463e;
+        text-decoration: none;
+      }
+
+      .wrap {
+        position: relative;
+        z-index: 1;
+        width: min(1440px, 100%);
+        margin: 0 auto;
+        padding: 30px 56px 60px;
+        display: grid;
+        gap: 20px;
+      }
+
+      .page-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 26px 30px;
+        border-radius: 30px;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 13px;
+        border: 1px solid rgba(255, 255, 255, 0.74);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.46);
+        font-family: "Fredoka", sans-serif;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #a34510;
+      }
+      .eyebrow svg { width: 14px; height: 14px; color: var(--orange); }
+      .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 10px; }
+      h1 {
+        margin: 0;
+        font-family: "Fredoka", sans-serif;
+        font-size: 46px;
+        font-weight: 700;
+        letter-spacing: -0.035em;
+        color: var(--ink);
+      }
+      .count {
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        background: rgba(255, 255, 255, 0.5);
+        font-family: "Fredoka", sans-serif;
+        font-size: 11px;
+        font-weight: 500;
+        color: #5d574e;
+      }
+      .page-copy { margin: 8px 0 0; max-width: 760px; font-size: 14px; font-weight: 600; color: var(--muted); }
+      .outline-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        height: 42px;
+        padding: 0 16px;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        border-bottom: 3px solid rgba(83, 76, 66, 0.14);
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0.4));
+        font-family: "Fredoka", sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        color: #4c463e;
+        text-decoration: none;
+      }
+
+      .quick {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 18px 22px;
+        border-radius: 24px;
+      }
+      .quick-left { display: flex; align-items: flex-start; gap: 14px; }
+      .quick-icon {
+        display: grid;
+        place-items: center;
+        flex: 0 0 auto;
+        width: 42px;
+        height: 42px;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.92);
+        background: linear-gradient(145deg, #fff8f1, #ffe0c4);
+        color: var(--orange);
+        box-shadow: inset 0 -3px 0 rgba(90, 84, 74, 0.08);
+      }
+      .quick-icon svg { width: 21px; height: 21px; }
+      .quick h2 { margin: 0; font-family: "Fredoka", sans-serif; font-size: 16px; font-weight: 600; color: #3d3831; }
+      .quick p { margin: 2px 0 0; font-size: 12px; font-weight: 600; color: var(--muted); }
+      .quick-form { display: flex; align-items: center; gap: 9px; }
+      .report-input {
+        width: 220px;
+        height: 42px;
+        padding: 0 14px;
+        border-radius: 14px;
+        font-family: ui-monospace, monospace;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #3d3831;
+        outline: none;
+      }
+      .report-input::placeholder { color: #9a9388; text-transform: none; letter-spacing: 0; }
+      .confirm-disabled {
+        height: 42px;
+        padding: 0 16px;
+        border-radius: 14px;
+        border: 1px solid #e6a678;
+        border-bottom: 4px solid #d28b57;
+        background: linear-gradient(180deg, #f9bc8d, #f3a66d);
+        font-family: "Fredoka", sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        color: #8a4a1f;
+        opacity: 0.9;
+      }
+
+      .filters {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+        padding: 18px 20px;
+        border-radius: 24px;
+      }
+      .search-form { display: flex; align-items: center; gap: 8px; flex: 0 1 430px; }
+      .search {
+        width: 100%;
+        height: 42px;
+        padding: 0 14px;
+        border-radius: 14px;
+        font-family: "Nunito", sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        color: #3d3831;
+        outline: none;
+      }
+      .search-btn {
+        height: 42px;
+        padding: 0 16px;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        border-bottom: 3px solid rgba(83, 76, 66, 0.14);
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.76), rgba(255, 255, 255, 0.44));
+        font-family: "Fredoka", sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        color: #3d3831;
+      }
+      .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-left: auto; }
+      .chip {
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        background: rgba(255, 255, 255, 0.3);
+        font-family: "Fredoka", sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        color: #6b655b;
+      }
+      .chip.active {
+        border-color: #d35a0b;
+        border-bottom: 3px solid #a83c02;
+        background: linear-gradient(180deg, #fb923c, #f97316);
+        color: #2b1a0c;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.5),
+          0 8px 16px -12px rgba(249, 115, 22, 0.8);
+      }
+
+      .card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+      .item-card {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        border-radius: 26px;
+      }
+      .image-empty {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        height: 128px;
+        background: rgba(255, 255, 255, 0.25);
+        font-family: "Fredoka", sans-serif;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #8a8377;
+      }
+      .image-empty svg { width: 16px; height: 16px; color: var(--orange); }
+      .item-body { padding: 16px 18px 0; }
+      .item-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+      .report-id { font-family: ui-monospace, monospace; font-size: 11px; font-weight: 600; color: #b35a1c; }
+      .category {
+        padding: 5px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        background: rgba(255, 255, 255, 0.5);
+        font-family: "Fredoka", sans-serif;
+        font-size: 10px;
+        font-weight: 500;
+        color: #5d574e;
+      }
+      .item-title { margin: 10px 0 0; font-family: "Fredoka", sans-serif; font-size: 21px; font-weight: 600; color: var(--ink); }
+      .item-copy { margin: 6px 0 0; font-size: 12px; font-weight: 600; line-height: 1.5; color: var(--muted); }
+      .details {
+        margin-top: 14px;
+        padding: 12px;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        background: rgba(255, 255, 255, 0.48);
+        box-shadow: inset 0 1px 0 #fff;
+      }
+      .detail-row { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; }
+      .detail-row + .detail-row { margin-top: 7px; }
+      .detail-row dt { font-weight: 600; color: #8a8377; }
+      .detail-row dd { margin: 0; text-align: right; font-weight: 600; color: #3d3831; }
+      .item-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 16px;
+        padding: 13px 18px;
+        border-top: 1px solid rgba(255, 255, 255, 0.65);
+        background: rgba(255, 255, 255, 0.22);
+      }
+      .pending-badge {
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(249, 115, 22, 0.3);
+        background: rgba(255, 241, 230, 0.7);
+        font-family: "Fredoka", sans-serif;
+        font-size: 10px;
+        font-weight: 600;
+        color: #a34510;
+      }
+      .confirm-btn {
+        height: 40px;
+        padding: 0 18px;
+        border-radius: 14px;
+        border: 1px solid #d35a0b;
+        border-bottom: 4px solid #a83c02;
+        background: linear-gradient(180deg, #fb923c, #f97316);
+        box-shadow: 0 12px 22px -14px rgba(249, 115, 22, 0.8);
+        font-family: "Fredoka", sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        color: #2b1a0c;
+      }
+
+      @media (max-width: 1120px) {
+        .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .chips { margin-left: 0; }
+        .nav-user { display: none; }
+      }
+      @media (max-width: 760px) {
+        .wrap { padding: 20px 18px 42px; }
+        .nav-inner { padding: 12px 18px; }
+        .nav-right { width: 100%; justify-content: flex-end; }
+        h1 { font-size: 38px; }
+        .card-grid { grid-template-columns: 1fr; }
+        .search-form { flex-basis: 100%; }
+        .quick-form { width: 100%; }
+        .report-input { flex: 1; width: auto; }
+        .page-head { padding: 22px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="orb orb-white"></div>
+    <div class="orb orb-orange"></div>
+
+    <header class="topbar">
+      <div class="nav-inner">
+        <img class="brand" src="../src/assets/logo.svg" alt="Roronoa" />
+        <span class="role">Admin</span>
+        <nav class="links">
+          <a class="nav-link active" href="#">Pending Handovers</a>
+          <a class="nav-link" href="#">Found Inventory</a>
+          <a class="nav-link" href="#">Manage Reports</a>
+        </nav>
+        <div class="nav-right">
+          <span class="nav-user">Admin (admin@iut-dhaka.edu)</span>
+          <a class="signout" href="#">Sign out</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="page-head glass">
+        <div>
+          <span class="eyebrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z" /></svg>
+            Custody intake
+          </span>
+          <div class="title-row">
+            <h1>Pending Handovers</h1>
+            <span class="count">1 item</span>
+          </div>
+          <p class="page-copy">Items reported by campus finders, waiting for physical receipt and verification at the administration office.</p>
+        </div>
+        <a class="outline-btn" href="#">
+          View Confirmed Inventory
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+        </a>
+      </section>
+
+      <section class="quick glass">
+        <div class="quick-left">
+          <span class="quick-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" /><circle cx="12" cy="12" r="3" /></svg>
+          </span>
+          <div>
+            <h2>Quick confirm by report ID</h2>
+            <p>Directly confirm handover when a finder brings in an item with their reference code.</p>
+          </div>
+        </div>
+        <div class="quick-form">
+          <input class="report-input glass-field" placeholder="E.G. LF-2026-000001" />
+          <button class="confirm-disabled" type="button">Confirm</button>
+        </div>
+      </section>
+
+      <section class="filters glass">
+        <div class="search-form">
+          <input class="search glass-field" placeholder="Search name, report ID, student ID or location..." />
+          <button class="search-btn" type="button">Search</button>
+        </div>
+        <div class="chips">
+          <button class="chip active" type="button">All</button>
+          <button class="chip" type="button">Electronics</button>
+          <button class="chip" type="button">Cards &amp; IDs</button>
+          <button class="chip" type="button">Keys</button>
+          <button class="chip" type="button">Books &amp; Stationery</button>
+          <button class="chip" type="button">Bags &amp; Wallets</button>
+          <button class="chip" type="button">Clothing &amp; Accessories</button>
+          <button class="chip" type="button">Documents</button>
+          <button class="chip" type="button">Other</button>
+        </div>
+      </section>
+
+      <section class="card-grid">
+        <article class="item-card glass">
+          <div class="image-empty">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" /></svg>
+            No image uploaded
+          </div>
+
+          <div class="item-body">
+            <div class="item-top">
+              <span class="report-id">LF-2026-000001</span>
+              <span class="category">Electronics</span>
+            </div>
+            <h2 class="item-title">Black HP 65W Laptop Charger</h2>
+            <p class="item-copy">Original HP blue-pin laptop charger left on study table 4 near the window.</p>
+
+            <dl class="details">
+              <div class="detail-row"><dt>Found at</dt><dd>Library 2nd Floor Study Room</dd></div>
+              <div class="detail-row"><dt>Found date</dt><dd>11/23/2026</dd></div>
+              <div class="detail-row"><dt>Finder</dt><dd>Tanzim Ahmed (210041234)</dd></div>
+            </dl>
+          </div>
+
+          <div class="item-footer">
+            <span class="pending-badge">Pending Handover</span>
+            <button class="confirm-btn" type="button">Confirm Receipt</button>
+          </div>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>
+
