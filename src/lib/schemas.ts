@@ -50,3 +50,17 @@ export const confirmHandoverSchema = z.object({
   reportId: z.string().trim().min(1, "Report ID is required"),
 });
 export type ConfirmHandoverInput = z.infer<typeof confirmHandoverSchema>;
+
+export const updateReportStatusSchema = z.discriminatedUnion("type", [
+  z.object({
+    type: z.literal("FOUND"),
+    reportId: z.string().trim().min(1, "Report ID is required"),
+    status: z.literal("IN_CUSTODY"),
+  }),
+  z.object({
+    type: z.literal("LOST"),
+    reportId: z.string().trim().min(1, "Report ID is required"),
+    status: z.enum(["MATCH_FOUND", "RESOLVED"]),
+  }),
+]);
+export type UpdateReportStatusInput = z.infer<typeof updateReportStatusSchema>;

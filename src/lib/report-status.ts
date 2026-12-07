@@ -1,10 +1,10 @@
 export type ReportType = "FOUND" | "LOST";
 
-export type FoundReportStatus = "PENDING_HANDOVER" | "IN_CUSTODY" | "RETURNED";
-export type LostReportStatus = "OPEN" | "MATCH_FOUND" | "RESOLVED" | "CLOSED";
+export type FoundReportStatus = "PENDING_HANDOVER" | "IN_CUSTODY";
+export type LostReportStatus = "OPEN" | "MATCH_FOUND" | "RESOLVED";
 export type AnyReportStatus = FoundReportStatus | LostReportStatus;
 
-export type StatusTone = "amber" | "emerald" | "blue" | "slate";
+export type StatusTone = "amber" | "emerald" | "blue";
 
 export interface ReportStatusMeta {
   status: AnyReportStatus;
@@ -48,14 +48,6 @@ export const REPORT_STATUS_META: Record<AnyReportStatus, ReportStatusMeta> = {
     tone: "emerald",
     stepIndex: 1,
   },
-  RETURNED: {
-    status: "RETURNED",
-    label: "Returned",
-    description: "The item has been verified and returned to its rightful owner.",
-    nextStep: "This found-item report is complete. Thank you for helping the campus community.",
-    tone: "blue",
-    stepIndex: 2,
-  },
   OPEN: {
     status: "OPEN",
     label: "Searching",
@@ -82,20 +74,32 @@ export const REPORT_STATUS_META: Record<AnyReportStatus, ReportStatusMeta> = {
     tone: "emerald",
     stepIndex: 2,
   },
-  CLOSED: {
-    status: "CLOSED",
-    label: "Closed",
-    description: "This report has been closed and is no longer active.",
-    nextStep: "Submit a new report if you still need assistance locating this item.",
-    tone: "slate",
-    stepIndex: 2,
-  },
 };
+
+export const FOUND_REPORT_STATUSES: FoundReportStatus[] = ["PENDING_HANDOVER", "IN_CUSTODY"];
+export const LOST_REPORT_STATUSES: LostReportStatus[] = ["OPEN", "MATCH_FOUND", "RESOLVED"];
+
+export function getAllowedStatusesForType(type: ReportType): AnyReportStatus[] {
+  return type === "FOUND" ? FOUND_REPORT_STATUSES : LOST_REPORT_STATUSES;
+}
+
+/**
+ * Returns only statuses strictly ahead of `currentStatus` in the lifecycle.
+ * Excludes the current status and any prior statuses.
+ */
+export function getForwardStatuses(
+  type: ReportType,
+  currentStatus: AnyReportStatus,
+): AnyReportStatus[] {
+  const ordered = getAllowedStatusesForType(type);
+  const currentIndex = ordered.indexOf(currentStatus);
+  if (currentIndex === -1) return [];
+  return ordered.slice(currentIndex + 1);
+}
 
 export const FOUND_LIFECYCLE_STEPS: ReportLifecycleStep[] = [
   { label: "Submitted", description: "Found report logged" },
   { label: "In Custody", description: "Admin confirmed handover" },
-  { label: "Returned", description: "Returned to owner" },
 ];
 
 export const LOST_LIFECYCLE_STEPS: ReportLifecycleStep[] = [
@@ -113,10 +117,6 @@ const AUDIT_ACTION_COPY: Record<string, { title: string; detail: string }> = {
     title: "Physical handover confirmed",
     detail: "Campus administration verified receipt of the item into official custody.",
   },
-  ITEM_RETURNED: {
-    title: "Item returned to owner",
-    detail: "Ownership was verified and the item was released from custody.",
-  },
   LOST_REPORT_SUBMITTED: {
     title: "Lost report submitted",
     detail: "Your lost-item report was registered and is active for matching.",
@@ -129,10 +129,6 @@ const AUDIT_ACTION_COPY: Record<string, { title: string; detail: string }> = {
     title: "Report resolved",
     detail: "Ownership verification completed and the item was returned.",
   },
-  LOST_REPORT_CLOSED: {
-    title: "Report closed",
-    detail: "This report was closed.",
-  },
 };
 
 export function formatCategoryLabel(category: string): string {
@@ -143,28 +139,8 @@ export function getStatusMeta(status: AnyReportStatus): ReportStatusMeta {
   return REPORT_STATUS_META[status];
 }
 
-export function getLifecycleSteps(
-  type: ReportType,
-  status: AnyReportStatus,
-): ReportLifecycleStep[] {
-  if (type === "FOUND") return FOUND_LIFECYCLE_STEPS;
-  if (status === "CLOSED") {
-    return [
-      { label: "Submitted", description: "Report logged" },
-      { label: "Review", description: "Checked by admin" },
-      { label: "Closed", description: "Report closed" },
-    ];
-  }
-  return LOST_LIFECYCLE_STEPS;
-}
-
-export function isActiveStatus(status: AnyReportStatus): boolean {
-  return (
-    status === "PENDING_HANDOVER" ||
-    status === "OPEN" ||
-    status === "IN_CUSTODY" ||
-    status === "MATCH_FOUND"
-  );
+export function getLifecycleSteps(type: ReportType): ReportLifecycleStep[] {
+  return type === "FOUND" ? FOUND_LIFECYCLE_STEPS : LOST_LIFECYCLE_STEPS;
 }
 
 /**

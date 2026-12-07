@@ -50,6 +50,9 @@ async function Who() {
             <Button asChild variant="outline">
               <Link href="/admin/inventory">Found Inventory Feed</Link>
             </Button>
+            <Button asChild variant="outline">
+              <Link href="/admin/reports">Manage Reports</Link>
+            </Button>
           </>
         ) : null}
 

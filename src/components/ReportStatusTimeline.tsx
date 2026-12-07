@@ -14,11 +14,11 @@ export function ReportLifecycleStepper({
   type: ReportType;
   status: AnyReportStatus;
 }) {
-  const steps = getLifecycleSteps(type, status);
+  const steps = getLifecycleSteps(type);
   const meta = getStatusMeta(status);
 
   return (
-    <div className="grid grid-cols-3 gap-2">
+    <div className={`grid gap-2 ${steps.length === 2 ? "grid-cols-2" : "grid-cols-3"}`}>
       {steps.map((step, index) => {
         const isCompleted = index < meta.stepIndex || meta.stepIndex === steps.length - 1;
         const isCurrent = index === meta.stepIndex;

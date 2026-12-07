@@ -51,6 +51,7 @@ export async function confirmHandover(input: ConfirmHandoverInput) {
   // 4. Revalidate pages
   revalidatePath("/admin/handovers");
   revalidatePath("/admin/inventory");
+  revalidatePath("/admin/reports");
   revalidatePath("/my-reports");
   revalidatePath(`/my-reports/${updatedReport.reportId}`);
   revalidatePath("/");

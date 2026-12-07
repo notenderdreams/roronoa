@@ -18,8 +18,6 @@ const STATUS_OPTIONS = [
   { value: "RESOLVED", label: "Resolved" },
   { value: "PENDING_HANDOVER", label: "Pending Handover" },
   { value: "IN_CUSTODY", label: "In Custody" },
-  { value: "RETURNED", label: "Returned" },
-  { value: "CLOSED", label: "Closed" },
 ] as const;
 
 export function ReportStatusFilters({ basePath }: { basePath: string }) {
